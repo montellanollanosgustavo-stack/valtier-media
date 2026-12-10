@@ -1,0 +1,12 @@
+.git
+.claude
+.agents
+src
+tests
+tools
+node_modules
+build.js
+serve.mjs
+package.json
+wrangler.jsonc
+.assetsignore
