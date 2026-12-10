@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex">
+<title>Valtier Catalog Studio</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%2317245F'/%3E%3Cpath d='M5 18V14M9 18V11M13 18V8M17 18V5' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' opacity='.55'/%3E%3Cpath d='M17 18V5' stroke='%23F0A01C' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>/*__EDITOR_CSS__*/</style>
+<style>/*__CATALOG_CSS__*/</style>
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="brand" aria-label="Valtier Catalog Studio">
+      <svg viewBox="0 0 24 24" aria-hidden="true" class="brand-mark"><rect x="3" y="14" width="3" height="6" rx="1" fill="#fff" opacity=".4"/><rect x="8" y="11" width="3" height="9" rx="1" fill="#fff" opacity=".5"/><rect x="13" y="8" width="3" height="12" rx="1" fill="#fff" opacity=".6"/><rect x="18" y="4" width="3" height="16" rx="1" fill="#F0A01C"/></svg>
+      <span><b>Valtier</b> Catalog Studio</span>
+    </div>
+    <nav class="menus" id="menus" aria-label="Menú"></nav>
+    <div class="docinfo"><button type="button" id="doc-name" class="docname" title="Renombrar proyecto"></button><span id="save-status" role="status" aria-live="polite"></span></div>
+    <div class="devsw" role="group" aria-label="Diseño que estás editando">
+      <button type="button" data-dev="mobile" class="on" aria-pressed="true" id="dev-mobile"></button>
+      <button type="button" data-dev="desktop" aria-pressed="false" id="dev-desktop"></button>
+    </div>
+    <div class="actions">
+      <button type="button" class="icon-btn" id="btn-undo" title="Deshacer (Ctrl+Z)" aria-label="Deshacer"></button>
+      <button type="button" class="icon-btn" id="btn-redo" title="Rehacer (Ctrl+Shift+Z)" aria-label="Rehacer"></button>
+      <button type="button" class="btn" id="btn-save" title="Guardar (Ctrl+S). También se guarda solo.">Guardar</button>
+      <button type="button" class="btn" id="btn-preview">Vista cliente</button>
+      <button type="button" class="btn primary" id="btn-export">Exportar para cliente</button>
+    </div>
+  </header>
+  <div class="banner" id="banner" hidden></div>
+
+  <nav class="tools" id="tools" aria-label="Herramientas"></nav>
+
+  <aside class="left">
+    <div class="tabs" role="tablist" aria-label="Paneles">
+      <button type="button" role="tab" data-tab="layers" id="tab-layers" aria-selected="true">Capas</button>
+      <button type="button" role="tab" data-tab="products" id="tab-products" aria-selected="false">Productos</button>
+      <button type="button" role="tab" data-tab="palettes" id="tab-palettes" aria-selected="false">Paletas</button>
+      <button type="button" role="tab" data-tab="brand" id="tab-brand" aria-selected="false">Marca</button>
+    </div>
+    <section class="tabpanel" id="panel-layers" role="tabpanel" aria-labelledby="tab-layers">
+      <div class="layers" id="layers-list" role="tree" aria-label="Capas"></div>
+      <div class="layers-foot" id="layers-foot"></div>
+    </section>
+    <section class="tabpanel" id="panel-products" role="tabpanel" aria-labelledby="tab-products" hidden><div id="products-panel"></div></section>
+    <section class="tabpanel" id="panel-palettes" role="tabpanel" aria-labelledby="tab-palettes" hidden><div id="palette-panel"></div></section>
+    <section class="tabpanel" id="panel-brand" role="tabpanel" aria-labelledby="tab-brand" hidden><div id="brand-panel"></div></section>
+  </aside>
+
+  <main class="canvas-area">
+    <div class="viewport" id="viewport" data-tool="move"><div class="stage" id="stage"><div id="board" class="vcs-root vcs-edit"></div><div class="overlay" id="overlay"></div></div></div>
+    <div class="zoombar"><button type="button" id="z-out" aria-label="Alejar">−</button><button type="button" id="zoom-label" title="Ajustar a la pantalla (Ctrl+0)">100%</button><button type="button" id="z-in" aria-label="Acercar">+</button><button type="button" id="z-snap" class="on" title="Guías inteligentes e imanes" aria-pressed="true">Imán</button></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </main>
+
+  <aside class="right">
+    <h2 class="panel-title" id="props-title">Propiedades</h2>
+    <div class="props" id="props" aria-labelledby="props-title"></div>
+  </aside>
+</div>
+<input type="file" id="file-image" accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml" multiple hidden>
+<input type="file" id="file-font" accept=".woff2,.woff,.ttf,.otf,font/woff2,font/woff,font/ttf,font/otf" hidden>
+<script type="text/plain" id="runtime-src">/*__RUNTIME_SRC__*/</script>
+<script type="text/plain" id="catalog-css-src">/*__CATALOG_CSS_SRC__*/</script>
+<script>/*__SCRIPTS__*/</script>
+</body>
+</html>
