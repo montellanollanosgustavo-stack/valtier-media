@@ -474,83 +474,6 @@ svg { display: block; }
   .compare { grid-template-columns: 1fr 1fr; }
 }
 
-/* ---------- Method: The Signal Ladder (contrast section) ---------- */
-
-.ladder {
-  display: grid;
-  margin-top: var(--vs-space-6);
-  counter-reset: none;
-}
-
-.ladder__step {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: var(--vs-space-2) var(--vs-space-4);
-  padding-block: var(--vs-space-4);
-  border-top: 1px solid var(--vs-contrast-border);
-}
-
-.ladder__step .gauge { grid-column: 1 / -1; }
-
-.ladder__num {
-  font-size: var(--vs-fs-36);
-  font-weight: 700;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-}
-
-.ladder__body { display: grid; gap: var(--vs-space-2); }
-
-.ladder__body p { color: var(--vs-contrast-muted); }
-
-.gauge {
-  display: inline-flex;
-  align-items: flex-end;
-  gap: 3px;
-  height: 1.5rem;
-}
-
-.gauge__bar {
-  width: 0.375rem;
-  border-radius: var(--vs-radius-bar);
-  background: var(--vs-contrast-text);
-  opacity: 0.15;
-}
-
-.gauge__bar:nth-child(1) { height: 20%; }
-.gauge__bar:nth-child(2) { height: 40%; }
-.gauge__bar:nth-child(3) { height: 60%; }
-.gauge__bar:nth-child(4) { height: 80%; }
-.gauge__bar:nth-child(5) { height: 100%; }
-
-.gauge__bar.is-on { opacity: 0.4; }
-
-.gauge__bar.is-active { opacity: 1; }
-
-/* Desktop: levels rise left to right, like the mark. */
-@media (min-width: 1024px) {
-  .ladder {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: var(--vs-space-4);
-    align-items: start;
-  }
-
-  .ladder__step {
-    grid-template-columns: 1fr;
-    align-content: start;
-    gap: var(--vs-space-3);
-  }
-
-  .ladder__step:nth-child(1) { margin-top: calc(var(--vs-space-6) * 2); }
-  .ladder__step:nth-child(2) { margin-top: calc(var(--vs-space-6) * 1.5); }
-  .ladder__step:nth-child(3) { margin-top: var(--vs-space-6); }
-  .ladder__step:nth-child(4) { margin-top: calc(var(--vs-space-6) * 0.5); }
-
-  .ladder__num { font-size: var(--vs-fs-48); }
-
-  .ladder__body p { font-size: var(--vs-fs-16); }
-}
-
 /* ---------- Offer ---------- */
 
 .offer {
@@ -1280,16 +1203,6 @@ svg { display: block; }
   transform: none;
 }
 
-/* Signal Ladder: each step's gauge fills as the step arrives. */
-.motion .ladder__step .gauge__bar {
-  transform-origin: 50% 100%;
-  transform: scaleY(0);
-  transition: transform var(--vs-reveal-duration) var(--vs-ease);
-  transition-delay: calc(var(--i, 0) * var(--vs-stagger) + 200ms);
-}
-
-.motion .ladder__step.is-in .gauge__bar { transform: none; }
-
 /* Final CTA mark: bars fill 1 to 5 once in view. */
 .motion .vs-mark--reveal .vs-mark__bar {
   transform-box: fill-box;
@@ -1583,26 +1496,6 @@ svg { display: block; }
 .section--contrast .vs-mark__bar,
 .final-cta .vs-mark__v,
 .final-cta .vs-mark__bar { fill: var(--vs-accent); }
-
-/* Método: each level is a raised card; the staircase layout stays. */
-.ladder__step {
-  padding: var(--vs-space-4);
-  background: var(--vs-surface-raised);
-  border: 1px solid var(--vs-dark-border-subtle);
-  border-radius: var(--vs-radius-container);
-}
-
-@media (max-width: 1023.98px) {
-  .ladder { gap: var(--vs-space-3); }
-}
-
-.ladder__num { color: var(--vs-accent); }
-
-.ladder__step:last-child { border-color: var(--vs-accent); box-shadow: 0 0 2rem color-mix(in srgb, var(--vs-accent) 15%, transparent); }
-
-.gauge__bar { background: var(--vs-text); }
-
-.gauge__bar.is-active { background: var(--vs-accent); }
 
 /* Final CTA: a framed panel like the hero, with the amber mark glowing. */
 .final-cta__inner {
@@ -2120,7 +2013,7 @@ body { overflow-x: clip; }
 .plan--featured h3,
 .plan__amount,
 .plan__messages-num,
-.ladder__num,
+.bento__num,
 .freq__note,
 .addons__head h3,
 .addon h4,
@@ -2140,7 +2033,7 @@ body { overflow-x: clip; }
 .plan--featured h3 { --vs-gold-delay: 0.8s; }
 .plan__amount { --vs-gold-delay: 1.6s; }
 .plan__messages-num { --vs-gold-delay: 2.4s; }
-.ladder__num { --vs-gold-delay: 1.2s; }
+.bento__num { --vs-gold-delay: 1.2s; }
 .freq__note { --vs-gold-delay: 3.2s; }
 .addons__head h3 { --vs-gold-delay: 0.4s; }
 .addon h4 { --vs-gold-delay: 2s; }
@@ -3380,6 +3273,20 @@ body { overflow-x: clip; }
   :is(.journey, .area-page) .scene .chip { font-size: var(--vs-fs-14); white-space: normal; }
 }
 
+/* Profile pages: two chips below 1024px, with air between them and clear of the headline on small tablets. */
+@media (min-width: 768px) { .journey .scene .scene__set { gap: var(--vs-space-4); } }
+@media (min-width: 768px) and (max-width: 899.98px) { .journey .scene { left: calc(100% - 15rem); width: 13.5rem; } }
+
+@media (max-width: 1023.98px) { .journey .scene .chip:nth-child(n+3) { display: none; } }
+/* Desktop: three larger chips spread over the free area, from the headline to the edge of the content. */
+@media (min-width: 1024px) {
+  .journey .scene { top: 6rem; right: calc(max(0px, 50% - 38rem) + var(--vs-space-5)); left: calc(max(0px, 50% - 38rem) + var(--vs-space-5) + 41rem); width: auto; height: 19rem; overflow: visible; opacity: 0.72; }
+  .journey .scene .scene__set { justify-content: space-between; gap: 0; }
+  .journey .scene .chip { gap: var(--vs-space-2); padding: 0.75rem 1.25rem; font-size: clamp(var(--vs-fs-18), 1.45vw, var(--vs-fs-21)); white-space: nowrap; }
+  .journey .scene .chip .chip__icon { width: 1.4rem; height: 1.4rem; }
+  .journey .scene .chip:nth-child(3) { margin-left: 18%; }
+}
+
 /* Service pages: tabs sit on top, so the chips start below them. */
 @media (max-width: 767.98px) {
   .area-page .area-hero__concept { max-width: 60%; font-size: var(--vs-fs-18); }
@@ -3430,6 +3337,128 @@ body { overflow-x: clip; }
 }
 
 @media (max-width: 359.98px) { .site-header .site-nav__links a, .site-header .site-nav .site-nav__cta { padding-inline: 0.2rem; font-size: 0.6875rem; } }
+
+/* Also used by the step map on the profile pages (.hub). */
+/* ---------- Method: five illustrated steps in one panel (owner request 2026-12-22) ----------
+   Ported from the owner's BentoFeatures reference (React) to plain HTML/SVG/CSS. Loops only run
+   while the card is on screen (.is-in, set by observeReveals) and stop under reduced motion.
+   Logo and symbol colors inside the art are the brands' own; everything else uses the tokens. */
+.bento {
+  --bf: var(--vs-accent);
+  padding: var(--vs-space-5) var(--vs-space-3) var(--vs-space-3);
+  border: 1px solid var(--vs-dark-border-subtle);
+  border-radius: var(--vs-radius-container);
+  background: color-mix(in srgb, var(--vs-surface-raised) 55%, transparent);
+}
+.bento h2 { max-width: 22ch; margin-inline: auto; text-align: center; text-wrap: balance; }
+.bento__grid { display: grid; gap: var(--vs-space-3); margin: var(--vs-space-5) 0 0; padding: 0; list-style: none; }
+.bento__card { position: relative; display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid var(--vs-dark-border-subtle); border-radius: var(--vs-radius-container); background: linear-gradient(180deg, color-mix(in srgb, var(--vs-white) 4%, transparent), transparent 34%), var(--vs-surface-raised); }
+.bento__art { position: relative; height: 13rem; overflow: hidden; color: var(--vs-text); }
+.bento__art > svg { position: absolute; }
+.bento__body { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--vs-space-1) var(--vs-space-3); align-items: start; padding: var(--vs-space-3) var(--vs-space-4) var(--vs-space-4); }
+.bento__body h3 { margin: 0; align-self: center; }
+.bento__body p { grid-column: 2; margin: 0; color: var(--vs-text-muted); font-size: var(--vs-fs-16); }
+.bento__num { font-size: var(--vs-fs-36); font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+@media (min-width: 640px) {
+  .bento { padding: var(--vs-space-6) var(--vs-space-5) var(--vs-space-5); }
+  .bento__grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .bento__card { grid-column: span 3; }
+  .bento__card:last-child { grid-column: span 6; }
+}
+@media (min-width: 1024px) {
+  .bento__card { grid-column: span 2; }
+  .bento__card:nth-child(n+4), .bento__card:last-child { grid-column: span 3; }
+}
+
+.motion .bento__card:not(.is-in) [data-bf] { animation-play-state: paused; }
+.bf-tile { position: relative; display: grid; place-items: center; width: 84px; height: 84px; border-radius: 24px; background: linear-gradient(150deg, color-mix(in srgb, var(--bf) 72%, var(--vs-white)), var(--bf) 55%, color-mix(in srgb, var(--bf) 88%, var(--vs-black))); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--vs-white) 55%, transparent), inset 0 -2px 6px color-mix(in srgb, var(--bf) 60%, var(--vs-black)), 0 10px 24px -8px color-mix(in srgb, var(--bf) 70%, transparent); }
+.bf-tile svg { width: 52%; height: 52%; }
+.bf-bars { fill: color-mix(in srgb, var(--bf) 20%, var(--vs-black)); }
+
+/* 1 Gauge */
+.bf-live { position: absolute; left: 1.25rem; top: 1rem; display: flex; align-items: center; gap: var(--vs-space-2); font-size: 0.8125rem; font-weight: 500; }
+.bf-live i { position: relative; width: 10px; height: 10px; border-radius: 50%; background: var(--bf); }
+.bf-live i::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--bf); animation: vs-bf-ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite; }
+.motion .bento__card:not(.is-in) .bf-live i::after { animation-play-state: paused; }
+.bento__art > .bf-gauge { left: 50%; bottom: 0; width: 290px; max-width: 94%; transform: translateX(-50%); -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 98%); mask-image: linear-gradient(to bottom, #000 62%, transparent 98%); }
+.bf-gauge path.bf-seg { fill: none; stroke-width: 30; }
+.bf-seg--4 { animation: vs-bf-seg4 10.8s ease infinite; }
+.bf-seg--5 { opacity: 0.26; animation: vs-bf-seg5 10.8s ease infinite; }
+.bf-needle { transform: rotate(43.2deg); filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.28)); animation: vs-bf-needle 10.8s cubic-bezier(0.3, 1.5, 0.5, 1) infinite; }
+
+/* 2 Box */
+.bf-box { position: absolute; inset: 0; -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent 100%); mask-image: linear-gradient(to bottom, #000 70%, transparent 100%); }
+.bf-rings { position: absolute; inset: 0; transform-origin: 50% 100%; animation: vs-bf-breathe 6s ease-in-out infinite; }
+.bf-rings span { position: absolute; left: 50%; bottom: 0; width: var(--w); height: var(--w); border-radius: 50%; transform: translate(-50%, 50%); background: color-mix(in srgb, var(--bf) var(--p), transparent); }
+.bf-rings span:last-child { background: var(--vs-surface-raised); }
+.bf-coins { position: absolute; left: 50%; bottom: 0; z-index: 1; }
+.bf-coin { position: absolute; left: calc(var(--x) - var(--s) / 2); top: calc(var(--y) - var(--s) / 2); width: var(--s); height: var(--s); transition: transform 0.95s cubic-bezier(0.3, 1.45, 0.5, 1) calc(0.35s + var(--n) * 0.09s), opacity 0.4s ease calc(0.35s + var(--n) * 0.09s); }
+.motion .bento__card:not(.is-in) .bf-coin { opacity: 0; transform: translate(calc(var(--x) * -0.8), calc(var(--y) * -1 - 10px)) scale(0.25); transition: none; }
+.bf-coin > span { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 3px var(--vs-surface-raised), inset 0 0 0 1.5px rgb(255 255 255 / 0.28), 0 8px 16px -6px rgb(0 0 0 / 0.35); animation: vs-bf-float var(--d) ease-in-out calc(var(--n) * -0.7s) infinite; }
+.bf-coin svg { width: 54%; height: 54%; }
+.bento__art .bf-carton { position: absolute; left: 50%; bottom: -22px; z-index: 2; width: 236px; transform: translateX(-50%); stroke: currentColor; stroke-opacity: 0.14; stroke-linejoin: round; }
+.bf-card { fill: var(--vs-surface-raised); }
+@media (max-width: 379.98px) { .bf-coins { transform: scale(0.8); } }
+
+/* 3 Click */
+.bf-click { position: absolute; inset: 0; display: grid; place-items: center; }
+.bf-glow { position: absolute; width: 11rem; height: 2.25rem; border-radius: 100%; filter: blur(24px); background: color-mix(in srgb, var(--wa) 48%, transparent); translate: 0 1.75rem; animation: vs-bf-breathe 4.4s ease-in-out infinite; }
+.bf-click, .bf-btnwrap { --wa: #25d366; }
+.bf-btnwrap { position: relative; }
+.bf-ripple { position: absolute; inset: 0; border: 2px solid var(--wa); border-radius: var(--vs-radius-pill); opacity: 0; animation: vs-bf-ripple 4.4s ease-out infinite; }
+.bf-btn { position: relative; display: inline-flex; align-items: center; gap: var(--vs-space-2); padding: 0.7rem 1.4rem; border-radius: var(--vs-radius-pill); background: linear-gradient(180deg, color-mix(in srgb, var(--wa) 88%, var(--vs-white)), color-mix(in srgb, var(--wa) 92%, var(--vs-black))); color: var(--vs-black); font-size: var(--vs-fs-16); font-weight: 700; line-height: 1.2; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.45), 0 10px 22px -8px color-mix(in srgb, var(--wa) 85%, transparent); animation: vs-bf-press 4.4s ease-in-out infinite; }
+.bf-btn svg { width: 1.35rem; height: 1.35rem; fill: currentColor; }
+.bf-cursor { position: absolute; left: 50%; top: 50%; width: 24px; height: 24px; transform: translate(50px, 9px); transform-origin: 2px 2px; fill: var(--vs-white); stroke: var(--vs-black); stroke-width: 1.6; stroke-linejoin: round; filter: drop-shadow(0 3px 4px rgb(0 0 0 / 0.3)); animation: vs-bf-cursor 4.4s cubic-bezier(0.5, 0, 0.2, 1) infinite; }
+
+/* 4 Flow */
+.bento__art > .bf-flow { left: 50%; top: 50%; width: calc(100% - 1.5rem); max-width: 470px; max-height: 100%; transform: translate(-50%, -50%); }
+@media (max-width: 639.98px) { .bento__art > .bf-flow { width: 109%; } .bf-chip text { font-size: 13px; } }
+.bf-line { fill: none; stroke: currentColor; stroke-opacity: 0.16; stroke-width: 1.5; stroke-linecap: round; }
+.bf-pulse { fill: none; stroke: var(--bf); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 11 105; stroke-dashoffset: 116; animation: vs-bf-dash var(--d) linear var(--l) infinite; }
+.bf-dot { fill: var(--vs-surface-raised); stroke: currentColor; stroke-opacity: 0.3; stroke-width: 1.5; }
+.bf-chip text { font-size: 11.5px; font-weight: 500; text-anchor: middle; dominant-baseline: central; fill: color-mix(in srgb, var(--c) 76%, currentColor); }
+.bf-chip rect { fill: color-mix(in srgb, var(--c) 16%, var(--vs-surface-raised)); }
+.bf-halo { fill: color-mix(in srgb, var(--bf) 18%, transparent); transform-box: fill-box; transform-origin: center; animation: vs-bf-halo 3.2s ease-in-out infinite; }
+
+/* 5 Track */
+.bf-lane { position: absolute; inset: 0; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 calc(50% - 68px), transparent calc(50% - 58px), transparent calc(50% + 58px), #000 calc(50% + 68px), #000 82%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 calc(50% - 68px), transparent calc(50% - 58px), transparent calc(50% + 58px), #000 calc(50% + 68px), #000 82%, transparent 100%); }
+.bf-strip { position: absolute; left: 50%; top: 50%; display: flex; gap: 40px; margin: -26px 0 0 -578px; animation: vs-bf-track 11.4s cubic-bezier(0.7, 0, 0.25, 1) infinite; }
+.bf-app { display: grid; flex: none; place-items: center; width: 52px; height: 52px; border-radius: 15px; background: color-mix(in srgb, var(--vs-gray-850) 60%, var(--vs-gray-900)); box-shadow: 0 0 0 1px color-mix(in srgb, var(--vs-white) 10%, transparent), 0 6px 14px -6px rgb(0 0 0 / 0.5), inset 0 1px 0 rgb(255 255 255 / 0.08); }
+.bf-app svg { width: 28px; height: 28px; }
+.bf-core { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+.bf-core > span { position: absolute; inset: var(--o); border-radius: var(--rr); background: color-mix(in srgb, var(--bf) var(--p), transparent); animation: vs-bf-halo 3.2s ease-in-out var(--l) infinite; }
+
+@keyframes vs-bf-ping { 0% { transform: scale(1); opacity: 0.6; } 75%, 100% { transform: scale(2.4); opacity: 0; } }
+@keyframes vs-bf-halo { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.09); opacity: 0.55; } }
+@keyframes vs-bf-float { 0%, 100% { transform: translateY(0) rotate(var(--r)); } 50% { transform: translateY(-7px) rotate(calc(var(--r) + 5deg)); } }
+@keyframes vs-bf-dash { from { stroke-dashoffset: 116; } to { stroke-dashoffset: 0; } }
+@keyframes vs-bf-breathe { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.06); opacity: 0.8; } }
+@keyframes vs-bf-cursor {
+  0% { transform: translate(124px, 86px); opacity: 0; }
+  10% { opacity: 1; }
+  38%, 42% { transform: translate(50px, 9px) scale(1); }
+  46% { transform: translate(50px, 9px) scale(0.84); }
+  52%, 68% { transform: translate(50px, 9px) scale(1); opacity: 1; }
+  100% { transform: translate(130px, 78px); opacity: 0; }
+}
+@keyframes vs-bf-press { 0%, 43% { transform: scale(1); } 47% { transform: scale(0.95); } 57%, 100% { transform: scale(1); } }
+@keyframes vs-bf-ripple { 0%, 45% { transform: scale(1); opacity: 0; } 47% { opacity: 0.6; } 72%, 100% { transform: scale(1.32, 1.85); opacity: 0; } }
+@keyframes vs-bf-needle { 0% { transform: rotate(23.4deg); } 11.5%, 25% { transform: rotate(43.2deg); } 36.5%, 50% { transform: rotate(3.6deg); } 61.5%, 75% { transform: rotate(68.4deg); } 86.5%, 100% { transform: rotate(23.4deg); } }
+@keyframes vs-bf-seg4 { 0%, 31.5%, 50%, 81.5%, 100% { opacity: 0.26; } 6.5%, 25%, 56.5%, 75% { opacity: 1; } }
+@keyframes vs-bf-seg5 { 0%, 50%, 81.5%, 100% { opacity: 0.26; } 56.5%, 75% { opacity: 1; } }
+@keyframes vs-bf-track {
+  0%, 10% { transform: translateX(0); }
+  16.667%, 26.667% { transform: translateX(-92px); }
+  33.333%, 43.333% { transform: translateX(-184px); }
+  50%, 60% { transform: translateX(-276px); }
+  66.667%, 76.667% { transform: translateX(-368px); }
+  83.333%, 93.333% { transform: translateX(-460px); }
+  100% { transform: translateX(-552px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bento [data-bf], .bf-live i::after { animation: none; }
+  .bf-coin { transition: none; }
+}
 
 /* ---------- Artifact host adjustments ---------- */
 
@@ -3761,7 +3790,7 @@ body { overflow-x: clip; }
     grid-area: title;
     justify-self: start;
     text-align: left;
-    font-size: clamp(4rem, 6.2vw, 6rem);
+    font-size: clamp(4rem, 6.2vw, 5rem);
   }
 
   .hero__mark { grid-area: mark; order: 0; }
@@ -3771,70 +3800,114 @@ body { overflow-x: clip; }
   .hero__3d-canvas { height: calc(100svh - var(--vs-header-h, 4.5rem)); max-height: 60rem; }
 }
 
+/* Large screens: the first screen keeps the proportions it has at 1280px (owner reference 2026-12-22), so slogan,
+   gap and 3D logo grow with the window instead of leaving empty sides. The home header lines up with it.
+   Every value is its 1280px size in vw, capped at a 2560px window. */
+@media (min-width: 1280px) {
+  .hero .hero__inner,
+  body:has(.hero) .site-header .site-header__inner { max-width: min(95vw, 152rem); padding-inline: min(2.5vw, 4rem); }
+  .hero .hero__inner { column-gap: min(3.75vw, 6rem); }
+  .hero h1 { font-size: min(6.2vw, 9.92rem); }
+  .hero__3d-canvas { max-height: max(60rem, 50vw); }
+}
+
 /* ---------- v4: quiz result = "Así trabajamos contigo" + a meeting button per level (owner decision 2026-12-21) ---------- */
 .meet { display: grid; justify-items: center; gap: var(--vs-space-4); margin-top: var(--vs-space-6); }
 
 .meet__title { margin: 0; font-size: var(--vs-fs-30); line-height: 1.1; text-align: center; }
 
-/* Concept map read top to bottom: odd nodes left, even nodes right, a curved arrow between each pair. */
-.meet__map { --node: 88%; width: min(100%, 46rem); margin: 0; padding: 0; list-style: none; }
+/* Step map (owner request 2026-12-22): step 1 is the core pill, steps 2 to 5 branch out to the sides and the
+   animated cards (.hub__demos, same art as the home page) hang below. Ported from the owner's
+   RetainerSolutionShowcase reference (React). Lines belong to each cell, so they fit any width. */
+.hub { --bf: var(--vs-accent); --hub-line: color-mix(in srgb, var(--vs-text) 20%, transparent); --gap: var(--vs-space-3); --drop: 32px; width: 100%; box-sizing: border-box; padding: var(--vs-space-5) var(--vs-space-3) var(--vs-space-3); border: 1px solid var(--vs-dark-border-subtle); border-radius: var(--vs-radius-container); background: color-mix(in srgb, var(--vs-surface-raised) 55%, transparent); }
+.hub__map { display: grid; gap: var(--gap); margin: var(--vs-space-5) 0 0; padding: 0; list-style: none; }
+.hub__core, .hub__step, .hub__demo { position: relative; min-width: 0; }
+.hub h4 { margin: 0; color: var(--vs-text); font-size: var(--vs-fs-21); line-height: 1.2; }
+.hub__map p { margin: 0; color: var(--vs-text-muted); font-size: var(--vs-fs-16); line-height: 1.45; }
 
-.meet__step { display: flex; flex-direction: column; align-items: flex-start; }
+.hub__pill { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; gap: var(--vs-space-3); box-sizing: border-box; min-height: 68px; margin: 6px; padding: 0 var(--vs-space-4); border-radius: var(--vs-radius-pill); background: linear-gradient(180deg, color-mix(in srgb, var(--vs-gray-850) 85%, var(--vs-white)), var(--vs-gray-850) 45%, var(--vs-bg)); box-shadow: 0 0 0 6px color-mix(in srgb, var(--vs-white) 12%, var(--vs-bg)), 0 0 0 7px color-mix(in srgb, var(--vs-accent) 60%, transparent), 0 0 2.5rem color-mix(in srgb, var(--vs-accent) 30%, transparent), inset 0 1px 1px color-mix(in srgb, var(--vs-white) 25%, transparent); }
+.hub .hub__pill h4 { font-size: var(--vs-fs-24); }
+.hub__box { display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: center; align-items: center; gap: var(--vs-space-1) var(--vs-space-3); box-sizing: border-box; height: 100%; padding: var(--vs-space-3) var(--vs-space-4); border: 1px solid var(--vs-dark-border-subtle); border-radius: var(--vs-radius-container); background: var(--vs-surface-raised); }
+.hub__box p { grid-column: 2; }
+.hub__box .bento__num { font-size: var(--vs-fs-30); }
 
-.meet__step:nth-child(even) { align-items: flex-end; }
+/* Every line carries a light that travels away from step 1. */
+.hub__line { position: absolute; overflow: hidden; background: var(--hub-line); transition: background-color 200ms var(--vs-ease), clip-path 700ms var(--vs-ease) 200ms; clip-path: inset(0); }
+.hub__line::after { content: ""; position: absolute; inset: 0; background: linear-gradient(var(--dir, 180deg), transparent 40%, var(--bf)); transform: translate(var(--fx, 0), var(--fy, -101%)); animation: vs-hub-flow 5s linear var(--l, 0s) infinite both; }
+.hub__step:hover .hub__line { background: var(--vs-accent); }
 
-.meet__node {
-  display: flex;
-  align-items: center;
-  gap: var(--vs-space-3);
-  box-sizing: border-box;
-  width: var(--node);
-  padding: var(--vs-space-2) var(--vs-space-3);
-  border: 1px solid var(--vs-accent);
-  border-radius: 8px;
-  background: var(--vs-surface-raised);
+/* Phone: a spine down the left side with a stub into each step; the animated cards close the map. */
+.hub__note { padding: var(--vs-space-2) 0 0 var(--vs-space-4); }
+.hub__trunk { left: 13px; top: 40px; bottom: 0; width: 2px; }
+.hub__wire { display: none; }
+.hub__step { padding-left: calc(var(--vs-space-4) + 6px); }
+.hub__spine { left: 13px; top: calc(var(--gap) * -1); bottom: 0; width: 2px; --l: calc(var(--i) * 0.45s); }
+.hub__step:last-child .hub__spine { bottom: 50%; }
+.hub__stub { left: 13px; top: calc(50% - 1px); width: calc(var(--vs-space-4) - 7px); height: 2px; --dir: 90deg; --fx: -101%; --fy: 0; --l: calc(var(--i) * 0.45s + 0.3s); }
+.hub__demos { position: relative; display: grid; gap: var(--gap); margin-top: var(--vs-space-4); }
+.hub__demo-name { margin: 0; padding: var(--vs-space-3) var(--vs-space-4) var(--vs-space-4); color: var(--vs-text); font-size: var(--vs-fs-24); font-weight: 700; line-height: 1.2; text-align: center; }
+.hub__drop, .hub__bus, .hub__demos > .hub__line { display: none; }
+
+@media (min-width: 640px) {
+  .hub { --gap: var(--vs-space-5); padding: var(--vs-space-6) var(--vs-space-5) var(--vs-space-5); }
+  .hub__map { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hub__core { grid-column: 1 / -1; display: grid; justify-items: center; }
+  .hub__pill { width: 14rem; }
+  .hub__note { display: flex; flex-direction: column; align-items: center; gap: var(--vs-space-2); max-width: 30rem; margin-bottom: calc(var(--gap) * -1); padding: var(--vs-space-3) 0 0; text-align: center; }
+  .hub__trunk { position: relative; inset: auto; flex: 1 0 var(--gap); }
+  .hub__step { padding-left: 0; }
+  .hub__spine { left: auto; right: calc(var(--gap) / -2 - 1px); top: 0; bottom: calc(var(--gap) * -1); }
+  .hub__step:nth-child(4) .hub__spine { bottom: 0; }
+  .hub__step:nth-child(odd) .hub__spine { display: none; }
+  .hub__stub { left: 100%; width: calc(var(--gap) / 2); --dir: 270deg; --fx: 101%; }
+  .hub__step:nth-child(odd) .hub__stub { left: auto; right: 100%; --dir: 90deg; --fx: -101%; }
+
+  /* The row takes any number of animated cards: --n columns, one drop per card and a bus across them. */
+  .hub__demos { grid-template-columns: repeat(var(--n), minmax(0, 24rem)); justify-content: center; margin-top: 0; padding-top: calc(var(--drop) * 2); }
+  .hub__demos > .hub__line { display: block; left: calc(50% - 1px); top: 0; width: 2px; height: var(--drop); --l: 1s; }
+  .hub__drop { display: block; left: calc(50% - 1px); top: calc(var(--drop) * -1); width: 2px; height: var(--drop); --l: 2.1s; }
+  .hub__bus { display: block; left: calc(var(--gap) / -2); right: calc(var(--gap) / -2); top: calc(var(--drop) * -1 - 1px); height: 2px; --l: 1.5s; --dir: 90deg; --fx: -101%; --fy: 0; }
+  .hub__demo:first-of-type .hub__bus { left: calc(50% - 1px); --dir: 270deg; --fx: 101%; }
+  .hub__demo:last-of-type .hub__bus { right: calc(50% - 1px); }
+  .hub__demo:only-of-type .hub__bus, .hub__demo:not(:first-of-type, :last-of-type) .hub__bus::after { display: none; }
 }
+@media (min-width: 640px) and (max-width: 767.98px) { .bf-coins { transform: scale(0.8); } }
 
-.meet__node p { margin: 0; color: var(--vs-text-muted); font-size: 0.75rem; line-height: 1.35; text-align: left; }
-
-.meet__node strong { display: block; color: var(--vs-text); font-size: var(--vs-fs-16); }
-
-.meet__num {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 1.75rem;
-  height: 1.75rem;
-  border-radius: 50%;
-  background: var(--vs-accent);
-  color: var(--vs-bg);
-  font-size: var(--vs-fs-14);
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-}
-
-/* The connector runs from the middle of the previous node's free side to the middle of the next one. */
-.meet__link { align-self: center; width: auto; height: 2.75rem; overflow: visible; }
-
-.meet__step:nth-child(odd) .meet__link { transform: scaleX(-1); }
-
-.meet__line { fill: none; stroke: var(--vs-accent); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-
-.meet__map.is-in .meet__node { animation: vs-meet-node 500ms var(--vs-ease) calc(var(--i) * 350ms) both; }
-
-.meet__map.is-in .meet__link { animation: vs-meet-draw 300ms var(--vs-ease) calc(var(--i) * 350ms - 250ms) both; }
-
-@keyframes vs-meet-node { from { opacity: 0; transform: translateY(-8px); } }
-
-@keyframes vs-meet-draw { from { clip-path: inset(-10px -10px 100% -10px); } to { clip-path: inset(-10px); } }
-
+/* Desktop: two rows of a fixed height, so the wires meet the middle of each box. */
 @media (min-width: 1024px) {
-  .meet__map { --node: 58%; }
-  .meet__node { padding: var(--vs-space-3) var(--vs-space-4); }
-  .meet__node p { font-size: var(--vs-fs-14); }
-  .meet__node strong { font-size: var(--vs-fs-18); }
-  .meet__link { height: 3.5rem; }
+  .hub { --gap: var(--vs-space-4); }
+  .hub__map { grid-template: repeat(2, 9.5rem) / minmax(0, 1fr) 20rem minmax(0, 1fr); gap: 24px 0; }
+  .hub__core { grid-area: 1 / 2 / 3 / 3; grid-template-rows: minmax(0, 1fr) auto minmax(0, 1fr); }
+  .hub__pill { grid-row: 2; width: calc(12rem - 12px); margin: 0; }
+  .hub__note { grid-row: 3; box-sizing: border-box; width: 14.5rem; margin: 0; }
+  .hub__note p { font-size: var(--vs-fs-14); }
+  .hub__trunk { flex: 1 1 0; }
+  .hub__wire { position: absolute; left: 0; top: 0; display: block; width: 64px; height: 328px; overflow: visible; fill: none; stroke-width: 2; }
+  .hub__wire--right { left: auto; right: 0; transform: scaleX(-1); }
+  .hub__wire path { stroke: var(--hub-line); transition: stroke 200ms var(--vs-ease); }
+  .hub__wire .hub__beam { stroke: var(--bf); stroke-linecap: round; stroke-dasharray: 16 200; stroke-dashoffset: 17; animation: vs-hub-beam 4.2s ease-in-out var(--l) infinite both; }
+  .hub__step:nth-child(2) { grid-area: 1 / 1; }
+  .hub__step:nth-child(3) { grid-area: 2 / 1; }
+  .hub__step:nth-child(4) { grid-area: 1 / 3; }
+  .hub__step:nth-child(5) { grid-area: 2 / 3; }
+  .hub__step .hub__line { display: none; }
+  .hub__box { padding: var(--vs-space-3); }
+  .hub__box p { font-size: var(--vs-fs-14); }
+  .hub__map:has(.hub__step:nth-child(2):hover) .hub__path--1,
+  .hub__map:has(.hub__step:nth-child(3):hover) .hub__path--2,
+  .hub__map:has(.hub__step:nth-child(4):hover) .hub__path--3,
+  .hub__map:has(.hub__step:nth-child(5):hover) .hub__path--4 { stroke: var(--vs-accent); }
 }
+@media (min-width: 1200px) { .hub__box { padding: var(--vs-space-3) var(--vs-space-4); } .hub__box p { font-size: var(--vs-fs-16); } }
+@media (max-width: 379.98px) { .hub .bf-coins { transform: scale(0.75); } }
+
+.motion .hub :has(> [data-reveal]:not(.is-in)) .hub__line { clip-path: inset(0 0 100% 0); }
+.motion .hub :has(> [data-reveal]:not(.is-in)) .hub__line::after,
+.motion .hub :has(> [data-reveal]:not(.is-in)) .hub__beam { animation-play-state: paused; }
+
+@keyframes vs-hub-flow { 0% { transform: translate(var(--fx, 0), var(--fy, -101%)); } 22%, 100% { transform: translate(calc(var(--fx, 0%) * -1), calc(var(--fy, -101%) * -1)); } }
+@keyframes vs-hub-beam { 0% { stroke-dashoffset: 17; } 55%, 100% { stroke-dashoffset: -101; } }
+@media (prefers-reduced-motion: reduce) { .hub [data-bf], .hub__beam, .hub__line::after { animation: none; } }
 
 @media (min-width: 1024px) {
   .meet__title { font-size: var(--vs-fs-36); }
@@ -3879,7 +3952,7 @@ body { overflow-x: clip; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .button--meet, .button--meet::after, .meet__map.is-in :is(.meet__node, .meet__link) { animation: none; }
+  .button--meet, .button--meet::after { animation: none; }
   .button--meet::after { display: none; }
 }
 
@@ -3971,43 +4044,68 @@ body { overflow-x: clip; }
 </section>
 <section class="section section--contrast" id="metodo" aria-labelledby="metodo-title">
   <div class="container">
-    <h2 id="metodo-title" data-reveal data-edit="copy.method.h2">Subimos un nivel a la vez. Ninguno se salta.</h2>
-    <ol class="ladder"><li class="ladder__step" data-reveal style="--i:0">
-        <span class="gauge" aria-hidden="true"><span class="gauge__bar is-active"></span><span class="gauge__bar"></span><span class="gauge__bar"></span><span class="gauge__bar"></span><span class="gauge__bar"></span></span>
-        <span class="ladder__num">1</span>
-        <div class="ladder__body">
+    <div class="bento">
+      <h2 id="metodo-title" data-reveal data-edit="copy.method.h2">Subimos un nivel a la vez. Ninguno se salta.</h2>
+      <ol class="bento__grid"><li class="bento__card" data-reveal style="--i:0">
+        <div class="bento__art" aria-hidden="true"><span class="bf-live"><i></i>En vivo</span>
+      <svg class="bf-gauge" viewBox="0 0 260 150"><path class="bf-seg bf-seg--1" data-bf style="stroke:color-mix(in srgb, var(--bf) 62%, var(--vs-black))" d="M38.02 130.07 A92 92 0 0 1 54.45 79.49"/><path class="bf-seg bf-seg--2" data-bf style="stroke:color-mix(in srgb, var(--bf) 80%, var(--vs-black))" d="M56.72 76.38 A92 92 0 0 1 99.74 45.12"/><path class="bf-seg bf-seg--3" data-bf style="stroke:var(--bf)" d="M103.41 43.93 A92 92 0 0 1 156.59 43.93"/><path class="bf-seg bf-seg--4" data-bf style="stroke:color-mix(in srgb, var(--bf) 82%, var(--vs-white))" d="M160.26 45.12 A92 92 0 0 1 203.28 76.38"/><path class="bf-seg bf-seg--5" data-bf style="stroke:color-mix(in srgb, var(--bf) 62%, var(--vs-white))" d="M205.55 79.49 A92 92 0 0 1 221.98 130.07"/>
+        <path d="M60 132 A70 70 0 0 1 200 132 Z" fill="var(--vs-gray-850)"/><path d="M68.00 132.00 L76.00 132.00" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.4" stroke-linecap="round"/><path d="M70.11 115.95 L73.98 116.99" stroke="currentColor" stroke-opacity="0.18" stroke-width="1.4" stroke-linecap="round"/><path d="M76.31 101.00 L79.77 103.00" stroke="currentColor" stroke-opacity="0.18" stroke-width="1.4" stroke-linecap="round"/><path d="M86.16 88.16 L91.82 93.82" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.4" stroke-linecap="round"/><path d="M99.00 78.31 L101.00 81.77" stroke="currentColor" stroke-opacity="0.18" stroke-width="1.4" stroke-linecap="round"/><path d="M113.95 72.11 L114.99 75.98" stroke="currentColor" stroke-opacity="0.18" stroke-width="1.4" stroke-linecap="round"/><path d="M130.00 70.00 L130.00 78.00" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.4" stroke-linecap="round"/><path d="M146.05 72.11 L145.01 75.98" stroke="currentColor" stroke-opacity="0.18" stroke-width="1.4" stroke-linecap="round"/><path d="M161.00 78.31 L159.00 81.77" stroke="currentColor" stroke-opacity="0.18" stroke-width="1.4" stroke-linecap="round"/><path d="M173.84 88.16 L168.18 93.82" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.4" stroke-linecap="round"/><path d="M183.69 101.00 L180.23 103.00" stroke="currentColor" stroke-opacity="0.18" stroke-width="1.4" stroke-linecap="round"/><path d="M189.89 115.95 L186.02 116.99" stroke="currentColor" stroke-opacity="0.18" stroke-width="1.4" stroke-linecap="round"/><path d="M192.00 132.00 L184.00 132.00" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.4" stroke-linecap="round"/>
+        <path class="bf-card" d="M94 132 A36 36 0 0 1 166 132 Z"/>
+        <g transform="translate(130 132)"><g class="bf-needle" data-bf><path d="M-4.5 0 L-1 -84 Q0 -87 1 -84 L4.5 0 Z" fill="currentColor"/></g><circle class="bf-card" r="9" stroke="currentColor" stroke-width="3"/></g>
+      </svg></div>
+        <div class="bento__body">
+          <span class="bento__num">1</span>
           <h3 data-edit="copy.method.steps.0.name">Medir</h3>
           <p data-edit="copy.method.steps.0.text">Sabemos qué pasa: píxel, API de Conversiones, CRM y registro de ventas.</p>
         </div>
-      </li><li class="ladder__step" data-reveal style="--i:1">
-        <span class="gauge" aria-hidden="true"><span class="gauge__bar is-on"></span><span class="gauge__bar is-active"></span><span class="gauge__bar"></span><span class="gauge__bar"></span><span class="gauge__bar"></span></span>
-        <span class="ladder__num">2</span>
-        <div class="ladder__body">
+      </li><li class="bento__card" data-reveal style="--i:1">
+        <div class="bento__art" aria-hidden="true"><div class="bf-box">
+        <div class="bf-rings" data-bf><span style="--w:420px;--p:20%"></span><span style="--w:330px;--p:26%"></span><span style="--w:236px"></span></div>
+        <div class="bf-coins"><div class="bf-coin" style="--x:-118px;--y:-104px;--s:46px;--n:0"><span data-bf style="--r:-12deg;--d:4.6s;--c:#0866ff"><svg viewBox="0 0 24 24"><path fill="#fff" d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v7.98z"/></svg></span></div><div class="bf-coin" style="--x:-42px;--y:-138px;--s:52px;--n:1"><span data-bf style="--r:-4deg;--d:5s;--c:radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%)"><svg viewBox="0 0 24 24"><g fill="none" stroke="#fff" stroke-width="2.2"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.8"/></g><circle cx="17.7" cy="6.300" r="1.5" fill="#fff"/></svg></span></div><div class="bf-coin" style="--x:40px;--y:-142px;--s:48px;--n:2"><span data-bf style="--r:10deg;--d:4.2s;--c:#000"><svg viewBox="0 0 24 24"><path fill="#25f4ee" transform="translate(-1 -.7)" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/><path fill="#fe2c55" transform="translate(1 .7)" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/><path fill="#fff" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></span></div><div class="bf-coin" style="--x:116px;--y:-102px;--s:48px;--n:3"><span data-bf style="--r:-8deg;--d:5.8s;--c:#f00"><svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="4.500" fill="#fff"/><path fill="#f00" d="M9.800 8.300v7.400l6.200-3.700z"/></svg></span></div></div>
+        <svg class="bf-carton" viewBox="0 0 240 132">
+          <path class="bf-card" d="M52 30h136l10 18H42z"/><path d="M52 30h136l10 18H42z" fill="#000" fill-opacity=".3"/>
+          <path class="bf-card" d="M42 48 16 40l12-20 24 10z"/><path d="M42 48 16 40l12-20 24 10z" fill="currentColor" fill-opacity=".06"/>
+          <path class="bf-card" d="M198 48l28-14-14-20-24 16z"/><path d="M198 48l28-14-14-20-24 16z" fill="currentColor" fill-opacity=".05"/>
+          <rect class="bf-card" x="42" y="48" width="156" height="86"/><rect x="42" y="48" width="156" height="86" fill="currentColor" fill-opacity=".05"/>
+        </svg>
+      </div></div>
+        <div class="bento__body">
+          <span class="bento__num">2</span>
           <h3 data-edit="copy.method.steps.1.name">Atraer</h3>
           <p data-edit="copy.method.steps.1.text">Campañas, audiencias y creatividad pensadas para compradores, no para curiosos.</p>
         </div>
-      </li><li class="ladder__step" data-reveal style="--i:2">
-        <span class="gauge" aria-hidden="true"><span class="gauge__bar is-on"></span><span class="gauge__bar is-on"></span><span class="gauge__bar is-active"></span><span class="gauge__bar"></span><span class="gauge__bar"></span></span>
-        <span class="ladder__num">3</span>
-        <div class="ladder__body">
+      </li><li class="bento__card" data-reveal style="--i:2">
+        <div class="bento__art" aria-hidden="true"><div class="bf-click"><span class="bf-glow" data-bf></span><div class="bf-btnwrap"><span class="bf-ripple" data-bf></span>
+        <span class="bf-btn" data-bf><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.030-.967-.273-.099-.471-.148-.670.150-.197.297-.767.966-.940 1.164-.173.199-.347.223-.644.075-.297-.150-1.255-.463-2.390-1.475-.883-.788-1.480-1.761-1.653-2.059-.173-.297-.018-.458.130-.606.134-.133.298-.347.446-.520.149-.174.198-.298.298-.497.099-.198.050-.371-.025-.520-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.500-.669-.510-.173-.008-.371-.010-.570-.010-.198 0-.520.074-.792.372-.272.297-1.040 1.016-1.040 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.200 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.360.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.570-.347m-5.421 7.403h-.004a9.870 9.870 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.860 9.860 0 0 1-1.510-5.260c.001-5.450 4.436-9.884 9.888-9.884 2.640 0 5.122 1.030 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.450-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.050 0C5.495 0 .160 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 0 0-3.480-8.413Z"/></svg>WhatsApp</span>
+        <svg class="bf-cursor" data-bf viewBox="0 0 24 24"><path d="M4 2.5 19.5 11l-6.800 1.900L10 19.800z"/></svg></div></div></div>
+        <div class="bento__body">
+          <span class="bento__num">3</span>
           <h3 data-edit="copy.method.steps.2.name">Convertir</h3>
           <p data-edit="copy.method.steps.2.text">Landing, formularios y WhatsApp que convierten conversaciones en citas y compras.</p>
         </div>
-      </li><li class="ladder__step" data-reveal style="--i:3">
-        <span class="gauge" aria-hidden="true"><span class="gauge__bar is-on"></span><span class="gauge__bar is-on"></span><span class="gauge__bar is-on"></span><span class="gauge__bar is-active"></span><span class="gauge__bar"></span></span>
-        <span class="ladder__num">4</span>
-        <div class="ladder__body">
+      </li><li class="bento__card" data-reveal style="--i:3">
+        <div class="bento__art" aria-hidden="true"><svg class="bf-flow" viewBox="0 0 460 210">
+        <defs><linearGradient id="bf-core-fill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb, var(--bf) 72%, var(--vs-white))"/><stop offset=".55" style="stop-color:var(--bf)"/><stop offset="1" style="stop-color:color-mix(in srgb, var(--bf) 88%, var(--vs-black))"/></linearGradient></defs>
+        <path class="bf-line" d="M126 62H150Q160 62 160 72V84Q160 94 170 94H196"/><path class="bf-pulse" data-bf pathLength="100" style="--d:2.6s;--l:0.00s" d="M126 62H150Q160 62 160 72V84Q160 94 170 94H196"/><circle class="bf-dot" cx="126" cy="62" r="3"/><path class="bf-line" d="M316 38H300Q290 38 290 48V78Q290 88 280 88H264"/><path class="bf-pulse" data-bf pathLength="100" style="--d:3.1s;--l:-0.55s" d="M316 38H300Q290 38 290 48V78Q290 88 280 88H264"/><circle class="bf-dot" cx="316" cy="38" r="3"/><path class="bf-line" d="M352 108H264"/><path class="bf-pulse" data-bf pathLength="100" style="--d:3.6s;--l:-1.10s" d="M352 108H264"/><circle class="bf-dot" cx="352" cy="108" r="3"/><path class="bf-line" d="M328 172H300Q290 172 290 162V138Q290 128 280 128H264"/><path class="bf-pulse" data-bf pathLength="100" style="--d:2.6s;--l:-1.65s" d="M328 172H300Q290 172 290 162V138Q290 128 280 128H264"/><circle class="bf-dot" cx="328" cy="172" r="3"/><path class="bf-line" d="M124 162H150Q160 162 160 152V132Q160 122 170 122H196"/><path class="bf-pulse" data-bf pathLength="100" style="--d:3.1s;--l:-2.20s" d="M124 162H150Q160 162 160 152V132Q160 122 170 122H196"/><circle class="bf-dot" cx="124" cy="162" r="3"/><path class="bf-line" d="M150 20H220Q230 20 230 30V74"/><path class="bf-pulse" data-bf pathLength="100" style="--d:3.6s;--l:-2.75s" d="M150 20H220Q230 20 230 30V74"/><circle class="bf-dot" cx="150" cy="20" r="3"/><path class="bf-line" d="M84 108H196"/><path class="bf-pulse" data-bf pathLength="100" style="--d:2.6s;--l:-3.30s" d="M84 108H196"/><circle class="bf-dot" cx="84" cy="108" r="3"/><g class="bf-chip" style="--c:#f59e0b"><rect x="26" y="50" width="100" height="24" rx="12"/><text x="76" y="62.5">Transactions</text></g><g class="bf-chip" style="--c:#f97316"><rect x="316" y="26" width="108" height="24" rx="12"/><text x="370" y="38.5">Performance</text></g><g class="bf-chip" style="--c:#22c55e"><rect x="352" y="96" width="84" height="24" rx="12"/><text x="394" y="108.5">Payouts</text></g><g class="bf-chip" style="--c:#ef4444"><rect x="58" y="150" width="66" height="24" rx="12"/><text x="91" y="162.5">Prices</text></g>
+        <rect class="bf-halo" data-bf x="184" y="62" width="92" height="92" rx="26"/>
+        <rect x="196" y="74" width="68" height="68" rx="19" fill="url(#bf-core-fill)"/><rect x="196.5" y="74.5" width="67" height="67" rx="18.5" fill="none" stroke="#fff" stroke-opacity=".4"/>
+        <svg x="212" y="90" width="36" height="36" viewBox="0 0 24 24"><g class="bf-bars"><rect x="3.5" y="13" width="4.4" height="7.5" rx="2.2"/><rect x="9.8" y="8.5" width="4.4" height="12" rx="2.2"/><rect x="16.1" y="3.5" width="4.4" height="17" rx="2.2"/></g></svg>
+      </svg></div>
+        <div class="bento__body">
+          <span class="bento__num">4</span>
           <h3 data-edit="copy.method.steps.3.name">Cerrar</h3>
           <p data-edit="copy.method.steps.3.text">Calificación y seguimiento para que ningún interesado se enfríe.</p>
         </div>
-      </li><li class="ladder__step" data-reveal style="--i:4">
-        <span class="gauge" aria-hidden="true"><span class="gauge__bar is-on"></span><span class="gauge__bar is-on"></span><span class="gauge__bar is-on"></span><span class="gauge__bar is-on"></span><span class="gauge__bar is-active"></span></span>
-        <span class="ladder__num">5</span>
-        <div class="ladder__body">
+      </li><li class="bento__card" data-reveal style="--i:4">
+        <div class="bento__art" aria-hidden="true"><div class="bf-lane"><div class="bf-strip" data-bf><span class="bf-app"><svg viewBox="0 0 28 28"><path d="M14 5 23 21H5z" fill="none" stroke="#fb923c" stroke-width="2.6" stroke-linejoin="round"/></svg></span><span class="bf-app"><svg viewBox="0 0 28 28"><circle cx="11" cy="14" r="6.5" fill="#a78bfa"/><circle cx="17" cy="14" r="6.5" fill="#f472b6" fill-opacity=".85"/></svg></span><span class="bf-app"><svg viewBox="0 0 28 28"><path d="M4 17c3.5-9 6.5-9 10 0s6.5 9 10 0" fill="none" stroke="#38bdf8" stroke-width="2.8" stroke-linecap="round"/></svg></span><span class="bf-app"><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="8.5" fill="none" stroke="#fbbf24" stroke-width="2.4"/><circle cx="14" cy="14" r="3.4" fill="#fbbf24"/></svg></span><span class="bf-app"><svg viewBox="0 0 28 28"><path d="M14 5v18M5 14h18" stroke="#2dd4bf" stroke-width="3.2" stroke-linecap="round"/></svg></span><span class="bf-app"><svg viewBox="0 0 28 28"><g fill="#f87171"><rect x="6" y="6" width="7" height="7" rx="2"/><rect x="15" y="6" width="7" height="7" rx="2" fill-opacity=".55"/><rect x="6" y="15" width="7" height="7" rx="2" fill-opacity=".55"/><rect x="15" y="15" width="7" height="7" rx="2"/></g></svg></span><span class="bf-app"><svg viewBox="0 0 28 28"><path d="M14 5 23 21H5z" fill="none" stroke="#fb923c" stroke-width="2.6" stroke-linejoin="round"/></svg></span><span class="bf-app"><svg viewBox="0 0 28 28"><circle cx="11" cy="14" r="6.5" fill="#a78bfa"/><circle cx="17" cy="14" r="6.5" fill="#f472b6" fill-opacity=".85"/></svg></span><span class="bf-app"><svg viewBox="0 0 28 28"><path d="M4 17c3.5-9 6.5-9 10 0s6.5 9 10 0" fill="none" stroke="#38bdf8" stroke-width="2.8" stroke-linecap="round"/></svg></span><span class="bf-app"><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="8.5" fill="none" stroke="#fbbf24" stroke-width="2.4"/><circle cx="14" cy="14" r="3.4" fill="#fbbf24"/></svg></span><span class="bf-app"><svg viewBox="0 0 28 28"><path d="M14 5v18M5 14h18" stroke="#2dd4bf" stroke-width="3.2" stroke-linecap="round"/></svg></span><span class="bf-app"><svg viewBox="0 0 28 28"><g fill="#f87171"><rect x="6" y="6" width="7" height="7" rx="2"/><rect x="15" y="6" width="7" height="7" rx="2" fill-opacity=".55"/><rect x="6" y="15" width="7" height="7" rx="2" fill-opacity=".55"/><rect x="15" y="15" width="7" height="7" rx="2"/></g></svg></span><span class="bf-app"><svg viewBox="0 0 28 28"><path d="M14 5 23 21H5z" fill="none" stroke="#fb923c" stroke-width="2.6" stroke-linejoin="round"/></svg></span><span class="bf-app"><svg viewBox="0 0 28 28"><circle cx="11" cy="14" r="6.5" fill="#a78bfa"/><circle cx="17" cy="14" r="6.5" fill="#f472b6" fill-opacity=".85"/></svg></span><span class="bf-app"><svg viewBox="0 0 28 28"><path d="M4 17c3.5-9 6.5-9 10 0s6.5 9 10 0" fill="none" stroke="#38bdf8" stroke-width="2.8" stroke-linecap="round"/></svg></span><span class="bf-app"><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="8.5" fill="none" stroke="#fbbf24" stroke-width="2.4"/><circle cx="14" cy="14" r="3.4" fill="#fbbf24"/></svg></span><span class="bf-app"><svg viewBox="0 0 28 28"><path d="M14 5v18M5 14h18" stroke="#2dd4bf" stroke-width="3.2" stroke-linecap="round"/></svg></span><span class="bf-app"><svg viewBox="0 0 28 28"><g fill="#f87171"><rect x="6" y="6" width="7" height="7" rx="2"/><rect x="15" y="6" width="7" height="7" rx="2" fill-opacity=".55"/><rect x="6" y="15" width="7" height="7" rx="2" fill-opacity=".55"/><rect x="15" y="15" width="7" height="7" rx="2"/></g></svg></span><span class="bf-app"><svg viewBox="0 0 28 28"><path d="M14 5 23 21H5z" fill="none" stroke="#fb923c" stroke-width="2.6" stroke-linejoin="round"/></svg></span><span class="bf-app"><svg viewBox="0 0 28 28"><circle cx="11" cy="14" r="6.5" fill="#a78bfa"/><circle cx="17" cy="14" r="6.5" fill="#f472b6" fill-opacity=".85"/></svg></span><span class="bf-app"><svg viewBox="0 0 28 28"><path d="M4 17c3.5-9 6.5-9 10 0s6.5 9 10 0" fill="none" stroke="#38bdf8" stroke-width="2.8" stroke-linecap="round"/></svg></span><span class="bf-app"><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="8.5" fill="none" stroke="#fbbf24" stroke-width="2.4"/><circle cx="14" cy="14" r="3.4" fill="#fbbf24"/></svg></span><span class="bf-app"><svg viewBox="0 0 28 28"><path d="M14 5v18M5 14h18" stroke="#2dd4bf" stroke-width="3.2" stroke-linecap="round"/></svg></span><span class="bf-app"><svg viewBox="0 0 28 28"><g fill="#f87171"><rect x="6" y="6" width="7" height="7" rx="2"/><rect x="15" y="6" width="7" height="7" rx="2" fill-opacity=".55"/><rect x="6" y="15" width="7" height="7" rx="2" fill-opacity=".55"/><rect x="15" y="15" width="7" height="7" rx="2"/></g></svg></span></div></div>
+      <div class="bf-core"><span data-bf style="--o:-24px;--rr:36px;--p:12%;--l:0s"></span><span data-bf style="--o:-12px;--rr:30px;--p:22%;--l:.35s"></span><div class="bf-tile"><svg viewBox="0 0 24 24"><g class="bf-bars"><rect x="3.5" y="13" width="4.4" height="7.5" rx="2.2"/><rect x="9.8" y="8.5" width="4.4" height="12" rx="2.2"/><rect x="16.1" y="3.5" width="4.4" height="17" rx="2.2"/></g></svg></div></div></div>
+        <div class="bento__body">
+          <span class="bento__num">5</span>
           <h3 data-edit="copy.method.steps.4.name">Escalar</h3>
           <p data-edit="copy.method.steps.4.text">Más inversión solo cuando el costo por venta y el margen lo justifican.</p>
         </div>
       </li></ol>
+    </div>
     <p class="method__cta"><a class="button button--primary button--meet" href="https://wa.me/59174659319?text=Hola%2C%20equipo%20Valtier%20Media.%20Vengo%20desde%20la%20web%20y%20quiero%20agendar%20una%20reuni%C3%B3n." target="_blank" rel="noopener noreferrer" data-cta="general"><span data-edit="copy.cta.request">Agenda tu reunión</span><svg class="button__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
   </div>
 </section>
@@ -7958,7 +8056,7 @@ void main() {
       #include <colorspace_fragment>
     }`};function Vg(){let i=new Jn({color:16119282,side:_e});return i.userData.thick={value:2},i.onBeforeCompile=t=>{t.uniforms.uThick=i.userData.thick,t.vertexShader=`uniform float uThick;
 `+t.vertexShader.replace("#include <begin_vertex>",`#include <begin_vertex>
-transformed += normalize(normal) * uThick;`)},i}function kc(i){let t=i;return()=>(t=t*16807%2147483647)/2147483647}function Bc(i,t=1){let e=document.createElement("canvas");e.width=e.height=1024;let n=e.getContext("2d");n.fillStyle="#808080",n.fillRect(0,0,1024,1024);let s=kc(i);for(let o=0;o<9e3;o++){let a=s()*1024,l=Math.floor(100+s()*60*t);n.strokeStyle=`rgba(${l},${l},${l},${.1+s()*.25})`,n.lineWidth=.5+s()*1.5;let c=s()*1024,h=200+s()*900;n.beginPath(),n.moveTo(c,a),n.lineTo(c+h,a+(s()-.5)*2),n.stroke()}let r=new rs(e);return r.wrapS=r.wrapT=Ci,r}function zc(i){let t=document.createElement("canvas");t.width=t.height=512;let e=t.getContext("2d"),n=e.createImageData(512,512),s=kc(i);for(let o=0;o<n.data.length;o+=4){let a=118+s()*20;n.data[o]=n.data[o+1]=n.data[o+2]=a,n.data[o+3]=255}e.putImageData(n,0,0);let r=new rs(t);return r.wrapS=r.wrapT=Ci,r}var Hg={gold:()=>{let i=Bc(7);return i.repeat.set(1/180,1/180),new Kn({color:16762906,metalness:1,roughness:.3,roughnessMap:i,bumpMap:i,bumpScale:.6,clearcoat:.5,clearcoatRoughness:.15,envMapIntensity:1.45})},acrylic:()=>{let i=zc(5);return i.repeat.set(1/90,1/90),new Kn({color:15921904,metalness:0,roughness:.28,roughnessMap:i,clearcoat:1,clearcoatRoughness:.06,envMapIntensity:.6})},lacquer:()=>{let i=Bc(11,.6);return i.repeat.set(1/220,1/220),new Kn({color:197379,metalness:0,roughness:.26,roughnessMap:i,bumpMap:i,bumpScale:.15,clearcoat:1,clearcoatRoughness:.04,envMapIntensity:.4})},ceramic:()=>{let i=zc(9);return i.repeat.set(1/70,1/70),new Kn({color:16185075,metalness:0,roughness:.42,roughnessMap:i,bumpMap:i,bumpScale:.08,clearcoat:.45,clearcoatRoughness:.2,envMapIntensity:.55})}},Gg={isotipo:{groups:[[Un.icon,"gold"]],scale:.42,depth:70,bevel:[5,4]},color:{groups:[[Un.full.icon,"gold"],[Un.full.text,"acrylic"]],scale:1,depth:34,bevel:[2.4,1.6]},negro:{groups:[[Un.full.icon,"lacquer"],[Un.full.text,"lacquer"]],scale:1,depth:34,bevel:[2.4,1.6]},blanco:{groups:[[Un.full.icon,"ceramic"],[Un.full.text,"ceramic"]],scale:1,depth:34,bevel:[2.4,1.6]}};function Wg(i){let t=new ss;t.background=new Bt(1710620);let e=new ce(new cr(40,32,16),new we({side:_e,depthWrite:!1,vertexShader:"varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }",fragmentShader:"varying vec3 vP; void main(){ float y = vP.y; vec3 top = vec3(0.12,0.12,0.14); vec3 mid = vec3(0.34,0.31,0.27); vec3 bot = vec3(0.16,0.14,0.12); vec3 c = y > 0.0 ? mix(mid, top, smoothstep(0.0, 0.8, y)) : mix(mid, bot, smoothstep(0.0, -0.6, y)); gl_FragColor = vec4(c, 1.0); }"}));t.add(e);let n=(a,l,c,h,d,f,m,g=0,x=0)=>{let p=new ce(new _n(a,l),new Jn({color:new Bt(f).multiplyScalar(m),side:Ne}));p.position.set(c,h,d),p.rotation.set(x,g,0),t.add(p)};n(14,10,0,9,2,16777215,4,0,Math.PI/2),n(2,12,-9,3,4,16773853,6,Math.PI/2.6),n(2,12,9,3,-3,16758336,5,-Math.PI/2.4),n(10,1.2,0,1.5,-10,9413592,3);let s=new ce(new _n(30,16),new we({side:Ne,vertexShader:"varying vec2 vU; void main(){ vU = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }",fragmentShader:"varying vec2 vU; void main(){ float v = pow(vU.y, 1.6); float hx = 1.0 - pow(abs(vU.x - 0.5) * 2.0, 3.0) * 0.6; vec3 c = mix(vec3(0.16,0.13,0.09), vec3(2.2,2.05,1.85), v) * hx; gl_FragColor = vec4(c, 1.0); }"}));s.position.set(0,1,12),s.rotation.y=Math.PI,t.add(s),n(30,30,0,-6,0,16769720,.25,0,Math.PI/2),n(6,6,-7,6,9,16777215,2.2,.5);let r=new Ui(i),o=r.fromScene(t,.02).texture;return r.dispose(),o}function Xg(i,t={}){let e=new ir({canvas:i,antialias:!0,alpha:!0,powerPreference:"high-performance"});e.setPixelRatio(Math.min(window.devicePixelRatio||1,2)),e.toneMapping=Pa,e.toneMappingExposure=1,e.outputColorSpace=Me,e.shadowMap.enabled=!0,e.shadowMap.type=Ca,e.setClearColor(0,0);let n=new ss;n.environment=Wg(e);let s=new me(30,1,1,2e4),r=new Er(s,i);r.enableDamping=!0,r.dampingFactor=.08,r.enablePan=t.pan!==!1,r.screenSpacePanning=!0,r.enableZoom=t.zoom!==!1,r.addEventListener("start",()=>{t.onGrab&&t.onGrab()});let o=new Fi(16773590,3,0,.5,.75,0);o.castShadow=!0,o.shadow.mapSize.set(2048,2048),o.shadow.radius=6,o.shadow.bias=-3e-4;let a=new Fi(16758336,2.2,0,.6,.9,0),l=new Fi(9413592,1.8,0,.6,.9,0),c=new mr(16777215,.6);n.add(o,o.target,a,a.target,l,l.target,c);let h=new hr({opacity:.45}),d=new ce(new _n(1,1),h);d.rotation.x=-Math.PI/2,d.receiveShadow=!0,n.add(d);let f=new ds(new _n(1,1),{shader:kg,color:16777215,textureWidth:1024,textureHeight:1024,clipBias:.002});f.material.transparent=!0,f.material.depthWrite=!1,f.rotation.x=-Math.PI/2,f.position.y=-.2,f.renderOrder=-1,f.visible=!1,d.position.y=.2;let m=new je;n.add(m);let g=!1,x=null,p=300,u=new z,A=!1,y=!1,_=0,N=0,C={};function I(V){if(C[V])return C[V];let D=Gg[V],ht=new je,mt=Vg(),xt=[];for(let[R,b]of D.groups){let $=Hg[b](),lt=new us().parse(`<svg xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="${R}"/></svg>`);for(let Y of lt.paths){let ft=new lr(us.createShapes(Y),{depth:D.depth,bevelEnabled:!0,bevelThickness:D.bevel[0],bevelSize:D.bevel[1],bevelSegments:5,curveSegments:8}),X=new ce(ft,$);X.castShadow=!0,X.receiveShadow=!0,ht.add(X);let j=ft.clone();j.deleteAttribute("normal"),j.deleteAttribute("uv");let S=Fc(j,.01);S.computeVertexNormals();let tt=new ce(S,mt);tt.visible=g,ht.add(tt),xt.push(tt)}}ht.scale.set(D.scale,-D.scale,D.scale);let It=new gn().setFromObject(ht),Wt=It.getCenter(new z);ht.position.set(-Wt.x,-It.min.y,-Wt.z);let U=new je;U.add(ht);let P=It.getSize(new z);return mt.userData.thick.value=Math.max(P.x,P.y)*(V==="isotipo"?.006:.0035)/D.scale,C[V]={group:U,size:P,hulls:xt,hull:mt,id:V},C[V]}function F(V){return V==="color"||V==="blanco"?1118481:V==="negro"?16119282:y?1118481:16119282}function E(){let V=x.size;u.set(0,V.y/2,0),p=Math.max(V.x,V.y)*.5;let D=p*4;o.position.set(-D*.9,D*1.3,D),o.target.position.copy(u),o.shadow.camera.near=D*.3,o.shadow.camera.far=D*4,a.position.set(D,D*.6,-D),a.target.position.copy(u),l.position.set(-D*1.1,D*.4,-D*.9),l.target.position.copy(u),c.position.set(D*.4,D*.3,D*1.3),d.scale.set(D*6,D*6,1);let ht=Math.max(V.x,V.z)*.95;f.scale.set(ht*2.4,ht*2.4,1),f.material.uniforms.uRadius.value=1.2*.5,r.target.copy(u),r.minDistance=p*.8,r.maxDistance=p*12}function M(){let V=vr.degToRad(s.fov/2),D=Math.atan(Math.tan(V)*s.aspect),ht=x.size,mt=Math.hypot(ht.x,ht.z)*.5*1.08/Math.sin(D),xt=ht.y*.5*1.9/Math.tan(V)+ht.z;return Math.max(mt,xt)}let O=null;function W(V,D){let ht=M(),mt={frente:[0,.12,1],tres:[.42,.22,1],lado:[1,.1,.02],atras:[0,.12,-1],arriba:[0,1,.02],abajo:[0,-.35,1]},xt=new z(...mt[V]||mt.tres).normalize().multiplyScalar(ht),It=u.clone().add(xt);if(D){s.position.copy(It),r.target.copy(u),r.update();return}O={from:s.position.clone(),fromT:r.target.clone(),to:It,toT:u.clone(),t:0}}function q(){let V=i.clientWidth,D=i.clientHeight;!V||!D||(i.width!==Math.floor(V*e.getPixelRatio())||i.height!==Math.floor(D*e.getPixelRatio()))&&(e.setSize(V,D,!1),s.aspect=V/D,s.updateProjectionMatrix(),f.getRenderTarget().setSize(Math.floor(V*e.getPixelRatio()),Math.floor(D*e.getPixelRatio())))}let J=performance.now();function rt(V){_=requestAnimationFrame(rt);let D=Math.min(.05,(V-J)/1e3);if(J=V,q(),O){O.t=Math.min(1,O.t+D*1.6);let ht=1-Math.pow(1-O.t,3);s.position.lerpVectors(O.from,O.to,ht),r.target.lerpVectors(O.fromT,O.toT,ht),O.t>=1&&(O=null)}A&&(m.rotation.y+=D*.45),r.update(),e.render(n,s)}_=requestAnimationFrame(rt);function K(){h.opacity=y?.28:.55,f.material.uniforms.uStrength.value=y?.3:.42,Object.values(C).forEach(V=>V.hull.color.set(F(V.id))),e.toneMappingExposure=y?.95:1.05}return{load(V){let D=++N;return new Promise(ht=>{setTimeout(()=>{if(D!==N)return ht(!1);let mt=I(V);mt.hull.color.set(F(V)),x&&m.remove(x.group),x=mt,m.add(mt.group),q(),E(),this._viewed?W((s.position.y>u.y+p*2,"tres")):(W("tres",!0),this._viewed=!0),ht(!0)},20)})},view:V=>W(V),spin:V=>{A=!!V},outline:V=>{g=!!V,Object.values(C).forEach(D=>D.hulls.forEach(ht=>{ht.visible=g}))},reset:()=>{m.rotation.y=0,W("tres")},setLight:V=>{y=!!V,K()},dispose(){cancelAnimationFrame(_),r.dispose(),Object.values(C).forEach(V=>V.group.traverse(D=>{D.geometry&&D.geometry.dispose()})),e.dispose()}}}window.Valtier3D={create:Xg};})();
+transformed += normalize(normal) * uThick;`)},i}function kc(i){let t=i;return()=>(t=t*16807%2147483647)/2147483647}function Bc(i,t=1){let e=document.createElement("canvas");e.width=e.height=1024;let n=e.getContext("2d");n.fillStyle="#808080",n.fillRect(0,0,1024,1024);let s=kc(i);for(let o=0;o<9e3;o++){let a=s()*1024,l=Math.floor(100+s()*60*t);n.strokeStyle=`rgba(${l},${l},${l},${.1+s()*.25})`,n.lineWidth=.5+s()*1.5;let c=s()*1024,h=200+s()*900;n.beginPath(),n.moveTo(c,a),n.lineTo(c+h,a+(s()-.5)*2),n.stroke()}let r=new rs(e);return r.wrapS=r.wrapT=Ci,r}function zc(i){let t=document.createElement("canvas");t.width=t.height=512;let e=t.getContext("2d"),n=e.createImageData(512,512),s=kc(i);for(let o=0;o<n.data.length;o+=4){let a=118+s()*20;n.data[o]=n.data[o+1]=n.data[o+2]=a,n.data[o+3]=255}e.putImageData(n,0,0);let r=new rs(t);return r.wrapS=r.wrapT=Ci,r}var Hg={gold:()=>{let i=Bc(7);return i.repeat.set(1/180,1/180),new Kn({color:16762906,metalness:1,roughness:.3,roughnessMap:i,bumpMap:i,bumpScale:.6,clearcoat:.5,clearcoatRoughness:.15,envMapIntensity:1.45})},acrylic:()=>{let i=zc(5);return i.repeat.set(1/90,1/90),new Kn({color:15921904,metalness:0,roughness:.28,roughnessMap:i,clearcoat:1,clearcoatRoughness:.06,envMapIntensity:.6})},lacquer:()=>{let i=Bc(11,.6);return i.repeat.set(1/220,1/220),new Kn({color:197379,metalness:0,roughness:.26,roughnessMap:i,bumpMap:i,bumpScale:.15,clearcoat:1,clearcoatRoughness:.04,envMapIntensity:.4})},ceramic:()=>{let i=zc(9);return i.repeat.set(1/70,1/70),new Kn({color:16185075,metalness:0,roughness:.42,roughnessMap:i,bumpMap:i,bumpScale:.08,clearcoat:.45,clearcoatRoughness:.2,envMapIntensity:.55})}},Gg={isotipo:{groups:[[Un.icon,"gold"]],scale:.42,depth:70,bevel:[5,4]},color:{groups:[[Un.full.icon,"gold"],[Un.full.text,"acrylic"]],scale:1,depth:34,bevel:[2.4,1.6]},negro:{groups:[[Un.full.icon,"lacquer"],[Un.full.text,"lacquer"]],scale:1,depth:34,bevel:[2.4,1.6]},blanco:{groups:[[Un.full.icon,"ceramic"],[Un.full.text,"ceramic"]],scale:1,depth:34,bevel:[2.4,1.6]}};function Wg(i){let t=new ss;t.background=new Bt(1710620);let e=new ce(new cr(40,32,16),new we({side:_e,depthWrite:!1,vertexShader:"varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }",fragmentShader:"varying vec3 vP; void main(){ float y = vP.y; vec3 top = vec3(0.12,0.12,0.14); vec3 mid = vec3(0.34,0.31,0.27); vec3 bot = vec3(0.16,0.14,0.12); vec3 c = y > 0.0 ? mix(mid, top, smoothstep(0.0, 0.8, y)) : mix(mid, bot, smoothstep(0.0, -0.6, y)); gl_FragColor = vec4(c, 1.0); }"}));t.add(e);let n=(a,l,c,h,d,f,m,g=0,x=0)=>{let p=new ce(new _n(a,l),new Jn({color:new Bt(f).multiplyScalar(m),side:Ne}));p.position.set(c,h,d),p.rotation.set(x,g,0),t.add(p)};n(14,10,0,9,2,16777215,4,0,Math.PI/2),n(2,12,-9,3,4,16773853,6,Math.PI/2.6),n(2,12,9,3,-3,16758336,5,-Math.PI/2.4),n(10,1.2,0,1.5,-10,9413592,3);let s=new ce(new _n(30,16),new we({side:Ne,vertexShader:"varying vec2 vU; void main(){ vU = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }",fragmentShader:"varying vec2 vU; void main(){ float v = pow(vU.y, 1.6); float hx = 1.0 - pow(abs(vU.x - 0.5) * 2.0, 3.0) * 0.6; vec3 c = mix(vec3(0.16,0.13,0.09), vec3(2.2,2.05,1.85), v) * hx; gl_FragColor = vec4(c, 1.0); }"}));s.position.set(0,1,12),s.rotation.y=Math.PI,t.add(s),n(30,30,0,-6,0,16769720,.25,0,Math.PI/2),n(6,6,-7,6,9,16777215,2.2,.5);let r=new Ui(i),o=r.fromScene(t,.02).texture;return r.dispose(),o}function Xg(i,t={}){let e=new ir({canvas:i,antialias:!0,alpha:!0,powerPreference:"high-performance"});e.setPixelRatio(Math.min(window.devicePixelRatio||1,2)),e.toneMapping=Pa,e.toneMappingExposure=1,e.outputColorSpace=Me,e.shadowMap.enabled=!0,e.shadowMap.type=Ca,e.setClearColor(0,0);let n=new ss;n.environment=Wg(e);let s=new me(30,1,1,2e4),r=new Er(s,i);r.enableDamping=!0,r.dampingFactor=.08,r.enablePan=t.pan!==!1,r.screenSpacePanning=!0,r.enableZoom=t.zoom!==!1,r.addEventListener("start",()=>{t.onGrab&&t.onGrab()});let o=new Fi(16773590,3,0,.5,.75,0);o.castShadow=!0,o.shadow.mapSize.set(2048,2048),o.shadow.radius=6,o.shadow.bias=-3e-4;let a=new Fi(16758336,2.2,0,.6,.9,0),l=new Fi(9413592,1.8,0,.6,.9,0),c=new mr(16777215,.6);n.add(o,o.target,a,a.target,l,l.target,c);let h=new hr({opacity:.45}),d=new ce(new _n(1,1),h);d.rotation.x=-Math.PI/2,d.receiveShadow=!0,n.add(d);let f=new ds(new _n(1,1),{shader:kg,color:16777215,textureWidth:1024,textureHeight:1024,clipBias:.002});f.material.transparent=!0,f.material.depthWrite=!1,f.rotation.x=-Math.PI/2,f.position.y=-.2,f.renderOrder=-1,f.visible=!1,d.position.y=.2;let m=new je;n.add(m);let g=!1,x=null,p=300,u=new z,A=!1,y=!1,_=0,N=0,C={};function I(V){if(C[V])return C[V];let D=Gg[V],ht=new je,mt=Vg(),xt=[];for(let[R,b]of D.groups){let $=Hg[b](),lt=new us().parse(`<svg xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="${R}"/></svg>`);for(let Y of lt.paths){let ft=new lr(us.createShapes(Y),{depth:D.depth,bevelEnabled:!0,bevelThickness:D.bevel[0],bevelSize:D.bevel[1],bevelSegments:5,curveSegments:8}),X=new ce(ft,$);X.castShadow=!0,X.receiveShadow=!0,ht.add(X);let j=ft.clone();j.deleteAttribute("normal"),j.deleteAttribute("uv");let S=Fc(j,.01);S.computeVertexNormals();let tt=new ce(S,mt);tt.visible=g,ht.add(tt),xt.push(tt)}}ht.scale.set(D.scale,-D.scale,D.scale);let It=new gn().setFromObject(ht),Wt=It.getCenter(new z);ht.position.set(-Wt.x,-It.min.y,-Wt.z);let U=new je;U.add(ht);let P=It.getSize(new z);return mt.userData.thick.value=Math.max(P.x,P.y)*(V==="isotipo"?.006:.0035)/D.scale,C[V]={group:U,size:P,hulls:xt,hull:mt,id:V},C[V]}function F(V){return V==="color"||V==="blanco"?1118481:V==="negro"?16119282:y?1118481:16119282}function E(){let V=x.size;u.set(0,V.y/2,0),p=Math.max(V.x,V.y)*.5;let D=p*4;o.position.set(-D*.9,D*1.3,D),o.target.position.copy(u),o.shadow.camera.near=D*.3,o.shadow.camera.far=D*4,a.position.set(D,D*.6,-D),a.target.position.copy(u),l.position.set(-D*1.1,D*.4,-D*.9),l.target.position.copy(u),c.position.set(D*.4,D*.3,D*1.3),d.scale.set(D*6,D*6,1);let ht=Math.max(V.x,V.z)*.95;f.scale.set(ht*2.4,ht*2.4,1),f.material.uniforms.uRadius.value=1.2*.5,r.target.copy(u),r.minDistance=p*.8,r.maxDistance=p*12}function M(){let V=vr.degToRad(s.fov/2),D=Math.atan(Math.tan(V)*s.aspect),ht=x.size,mt=Math.hypot(ht.x,ht.z)*.5*1.08/Math.sin(D),xt=ht.y*.5*1.9/Math.tan(V)+ht.z;return Math.max(mt,xt)}let O=null;function W(V,D){let ht=M(),mt={frente:[0,.12,1],tres:[.42,.22,1],lado:[1,.1,.02],atras:[0,.12,-1],arriba:[0,1,.02],abajo:[0,-.35,1]},xt=new z(...mt[V]||mt.tres).normalize().multiplyScalar(ht),It=u.clone().add(xt);if(D){s.position.copy(It),r.target.copy(u),r.update();return}O={from:s.position.clone(),fromT:r.target.clone(),to:It,toT:u.clone(),t:0}}function q(){let V=i.clientWidth,D=i.clientHeight,zk=0;!V||!D||(i.width!==Math.floor(V*e.getPixelRatio())||i.height!==Math.floor(D*e.getPixelRatio()))&&(zk=x?M():0,e.setSize(V,D,!1),s.aspect=V/D,s.updateProjectionMatrix(),zk&&(zk=M()/zk,s.position.sub(r.target).multiplyScalar(zk).add(r.target),O&&O.to.sub(O.toT).multiplyScalar(zk).add(O.toT)),f.getRenderTarget().setSize(Math.floor(V*e.getPixelRatio()),Math.floor(D*e.getPixelRatio())))}let J=performance.now();function rt(V){_=requestAnimationFrame(rt);let D=Math.min(.05,(V-J)/1e3);if(J=V,q(),O){O.t=Math.min(1,O.t+D*1.6);let ht=1-Math.pow(1-O.t,3);s.position.lerpVectors(O.from,O.to,ht),r.target.lerpVectors(O.fromT,O.toT,ht),O.t>=1&&(O=null)}A&&(m.rotation.y+=D*.45),r.update(),e.render(n,s)}_=requestAnimationFrame(rt);function K(){h.opacity=y?.28:.55,f.material.uniforms.uStrength.value=y?.3:.42,Object.values(C).forEach(V=>V.hull.color.set(F(V.id))),e.toneMappingExposure=y?.95:1.05}return{load(V){let D=++N;return new Promise(ht=>{setTimeout(()=>{if(D!==N)return ht(!1);let mt=I(V);mt.hull.color.set(F(V)),x&&m.remove(x.group),x=mt,m.add(mt.group),q(),E(),this._viewed?W((s.position.y>u.y+p*2,"tres")):(W("tres",!0),this._viewed=!0),ht(!0)},20)})},view:V=>W(V),spin:V=>{A=!!V},outline:V=>{g=!!V,Object.values(C).forEach(D=>D.hulls.forEach(ht=>{ht.visible=g}))},reset:()=>{m.rotation.y=0,W("tres")},setLight:V=>{y=!!V,K()},dispose(){cancelAnimationFrame(_),r.dispose(),Object.values(C).forEach(V=>V.group.traverse(D=>{D.geometry&&D.geometry.dispose()})),e.dispose()}}}window.Valtier3D={create:Xg};})();
 /*! Bundled license information:
 
 three/build/three.module.js:
@@ -8211,20 +8309,111 @@ three/build/three.module.js:
 </section>`;
   }
 
-  function levelGauge(level) {
-    const bars = [1, 2, 3, 4, 5]
-      .map((n) => `<span class="gauge__bar${n < level ? ' is-on' : ''}${n === level ? ' is-active' : ''}"></span>`)
+  /* ---------- Method art: decorative, animated in CSS (.bento / .bf-*) ---------- */
+  const BF_BARS = '<svg viewBox="0 0 24 24"><g class="bf-bars"><rect x="3.5" y="13" width="4.4" height="7.5" rx="2.2"/><rect x="9.8" y="8.5" width="4.4" height="12" rx="2.2"/><rect x="16.1" y="3.5" width="4.4" height="17" rx="2.2"/></g></svg>';
+
+  function artGauge() {
+    const pt = (deg, r) => [130 + r * Math.cos((deg * Math.PI) / 180), 132 + r * Math.sin((deg * Math.PI) / 180)].map((n) => n.toFixed(2)).join(' ');
+    const mix = (p, c) => `color-mix(in srgb, var(--bf) ${p}%, var(--vs-${c}))`;
+    const segs = [mix(62, 'black'), mix(80, 'black'), 'var(--bf)', mix(82, 'white'), mix(62, 'white')]
+      .map((c, i) => `<path class="bf-seg bf-seg--${i + 1}" data-bf style="stroke:${c}" d="M${pt(181.2 + i * 36, 92)} A92 92 0 0 1 ${pt(214.8 + i * 36, 92)}"/>`)
       .join('');
-    return `<span class="gauge" aria-hidden="true">${bars}</span>`;
+    const ticks = Array.from({ length: 13 }, (_, i) => {
+      const major = i % 3 === 0;
+      return `<path d="M${pt(180 + i * 15, 62)} L${pt(180 + i * 15, major ? 54 : 58)}" stroke="currentColor" stroke-opacity="${major ? 0.35 : 0.18}" stroke-width="1.4" stroke-linecap="round"/>`;
+    }).join('');
+    return `<span class="bf-live"><i></i>En vivo</span>
+      <svg class="bf-gauge" viewBox="0 0 260 150">${segs}
+        <path d="M60 132 A70 70 0 0 1 200 132 Z" fill="var(--vs-gray-850)"/>${ticks}
+        <path class="bf-card" d="M94 132 A36 36 0 0 1 166 132 Z"/>
+        <g transform="translate(130 132)"><g class="bf-needle" data-bf><path d="M-4.5 0 L-1 -84 Q0 -87 1 -84 L4.5 0 Z" fill="currentColor"/></g><circle class="bf-card" r="9" stroke="currentColor" stroke-width="3"/></g>
+      </svg>`;
   }
+
+  const TIKTOK_PATH = 'M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z';
+  // x, y, size (px), tilt (deg), float duration (s), background, glyph (24x24).
+  const SOCIAL_COINS = [
+    [-118, -104, 46, -12, 4.6, '#0866ff', '<path fill="#fff" d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v7.98z"/>'],
+    [-42, -138, 52, -4, 5, 'radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%)', '<g fill="none" stroke="#fff" stroke-width="2.2"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.8"/></g><circle cx="17.7" cy="6.300" r="1.5" fill="#fff"/>'],
+    [40, -142, 48, 10, 4.2, '#000', `<path fill="#25f4ee" transform="translate(-1 -.7)" d="${TIKTOK_PATH}"/><path fill="#fe2c55" transform="translate(1 .7)" d="${TIKTOK_PATH}"/><path fill="#fff" d="${TIKTOK_PATH}"/>`],
+    [116, -102, 48, -8, 5.8, '#f00', '<rect x="1" y="4" width="22" height="16" rx="4.500" fill="#fff"/><path fill="#f00" d="M9.800 8.300v7.400l6.200-3.700z"/>'],
+  ];
+
+  function artBox() {
+    const coins = SOCIAL_COINS.map(
+      ([x, y, s, r, d, c, glyph], n) => `<div class="bf-coin" style="--x:${x}px;--y:${y}px;--s:${s}px;--n:${n}"><span data-bf style="--r:${r}deg;--d:${d}s;--c:${c}"><svg viewBox="0 0 24 24">${glyph}</svg></span></div>`
+    ).join('');
+    return `<div class="bf-box">
+        <div class="bf-rings" data-bf><span style="--w:420px;--p:20%"></span><span style="--w:330px;--p:26%"></span><span style="--w:236px"></span></div>
+        <div class="bf-coins">${coins}</div>
+        <svg class="bf-carton" viewBox="0 0 240 132">
+          <path class="bf-card" d="M52 30h136l10 18H42z"/><path d="M52 30h136l10 18H42z" fill="#000" fill-opacity=".3"/>
+          <path class="bf-card" d="M42 48 16 40l12-20 24 10z"/><path d="M42 48 16 40l12-20 24 10z" fill="currentColor" fill-opacity=".06"/>
+          <path class="bf-card" d="M198 48l28-14-14-20-24 16z"/><path d="M198 48l28-14-14-20-24 16z" fill="currentColor" fill-opacity=".05"/>
+          <rect class="bf-card" x="42" y="48" width="156" height="86"/><rect x="42" y="48" width="156" height="86" fill="currentColor" fill-opacity=".05"/>
+        </svg>
+      </div>`;
+  }
+
+  const WHATSAPP_PATH = 'M17.472 14.382c-.297-.149-1.758-.867-2.030-.967-.273-.099-.471-.148-.670.150-.197.297-.767.966-.940 1.164-.173.199-.347.223-.644.075-.297-.150-1.255-.463-2.390-1.475-.883-.788-1.480-1.761-1.653-2.059-.173-.297-.018-.458.130-.606.134-.133.298-.347.446-.520.149-.174.198-.298.298-.497.099-.198.050-.371-.025-.520-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.500-.669-.510-.173-.008-.371-.010-.570-.010-.198 0-.520.074-.792.372-.272.297-1.040 1.016-1.040 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.200 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.360.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.570-.347m-5.421 7.403h-.004a9.870 9.870 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.860 9.860 0 0 1-1.510-5.260c.001-5.450 4.436-9.884 9.888-9.884 2.640 0 5.122 1.030 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.450-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.050 0C5.495 0 .160 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 0 0-3.480-8.413Z';
+
+  function artClick() {
+    return `<div class="bf-click"><span class="bf-glow" data-bf></span><div class="bf-btnwrap"><span class="bf-ripple" data-bf></span>
+        <span class="bf-btn" data-bf><svg viewBox="0 0 24 24"><path d="${WHATSAPP_PATH}"/></svg>WhatsApp</span>
+        <svg class="bf-cursor" data-bf viewBox="0 0 24 24"><path d="M4 2.5 19.5 11l-6.800 1.900L10 19.800z"/></svg></div></div>`;
+  }
+
+  // Path into the core, start dot and chip [x, y, width, color, label].
+  const FLOW_LINES = [
+    ['M126 62H150Q160 62 160 72V84Q160 94 170 94H196', 126, 62, [26, 50, 100, '#f59e0b', 'Transactions']],
+    ['M316 38H300Q290 38 290 48V78Q290 88 280 88H264', 316, 38, [316, 26, 108, '#f97316', 'Performance']],
+    ['M352 108H264', 352, 108, [352, 96, 84, '#22c55e', 'Payouts']],
+    ['M328 172H300Q290 172 290 162V138Q290 128 280 128H264', 328, 172, null],
+    ['M124 162H150Q160 162 160 152V132Q160 122 170 122H196', 124, 162, [58, 150, 66, '#ef4444', 'Prices']],
+    ['M150 20H220Q230 20 230 30V74', 150, 20, null],
+    ['M84 108H196', 84, 108, null],
+  ];
+
+  function artFlow() {
+    const lines = FLOW_LINES.map(
+      ([d, x, y], i) => `<path class="bf-line" d="${d}"/><path class="bf-pulse" data-bf pathLength="100" style="--d:${(2.6 + (i % 3) * 0.5).toFixed(1)}s;--l:${(-i * 0.55).toFixed(2)}s" d="${d}"/><circle class="bf-dot" cx="${x}" cy="${y}" r="3"/>`
+    ).join('');
+    const chips = FLOW_LINES.filter((l) => l[3])
+      .map(([, , , [x, y, w, c, label]]) => `<g class="bf-chip" style="--c:${c}"><rect x="${x}" y="${y}" width="${w}" height="24" rx="12"/><text x="${x + w / 2}" y="${y + 12.5}">${label}</text></g>`)
+      .join('');
+    return `<svg class="bf-flow" viewBox="0 0 460 210">
+        <defs><linearGradient id="bf-core-fill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb, var(--bf) 72%, var(--vs-white))"/><stop offset=".55" style="stop-color:var(--bf)"/><stop offset="1" style="stop-color:color-mix(in srgb, var(--bf) 88%, var(--vs-black))"/></linearGradient></defs>
+        ${lines}${chips}
+        <rect class="bf-halo" data-bf x="184" y="62" width="92" height="92" rx="26"/>
+        <rect x="196" y="74" width="68" height="68" rx="19" fill="url(#bf-core-fill)"/><rect x="196.5" y="74.5" width="67" height="67" rx="18.5" fill="none" stroke="#fff" stroke-opacity=".4"/>
+        ${BF_BARS.replace('<svg ', '<svg x="212" y="90" width="36" height="36" ')}
+      </svg>`;
+  }
+
+  const TRACK_GLYPHS = [
+    '<path d="M14 5 23 21H5z" fill="none" stroke="#fb923c" stroke-width="2.6" stroke-linejoin="round"/>',
+    '<circle cx="11" cy="14" r="6.5" fill="#a78bfa"/><circle cx="17" cy="14" r="6.5" fill="#f472b6" fill-opacity=".85"/>',
+    '<path d="M4 17c3.5-9 6.5-9 10 0s6.5 9 10 0" fill="none" stroke="#38bdf8" stroke-width="2.8" stroke-linecap="round"/>',
+    '<circle cx="14" cy="14" r="8.5" fill="none" stroke="#fbbf24" stroke-width="2.4"/><circle cx="14" cy="14" r="3.4" fill="#fbbf24"/>',
+    '<path d="M14 5v18M5 14h18" stroke="#2dd4bf" stroke-width="3.2" stroke-linecap="round"/>',
+    '<g fill="#f87171"><rect x="6" y="6" width="7" height="7" rx="2"/><rect x="15" y="6" width="7" height="7" rx="2" fill-opacity=".55"/><rect x="6" y="15" width="7" height="7" rx="2" fill-opacity=".55"/><rect x="15" y="15" width="7" height="7" rx="2"/></g>',
+  ];
+
+  function artTrack() {
+    const set = TRACK_GLYPHS.map((g) => `<span class="bf-app"><svg viewBox="0 0 28 28">${g}</svg></span>`).join('');
+    return `<div class="bf-lane"><div class="bf-strip" data-bf>${set.repeat(4)}</div></div>
+      <div class="bf-core"><span data-bf style="--o:-24px;--rr:36px;--p:12%;--l:0s"></span><span data-bf style="--o:-12px;--rr:30px;--p:22%;--l:.35s"></span><div class="bf-tile">${BF_BARS}</div></div>`;
+  }
+
+  const METHOD_ART = [artGauge, artBox, artClick, artFlow, artTrack];
 
   function renderMethod(state, opts) {
     const steps = state.copy.method.steps
       .map(
-        (_, i) => `<li class="ladder__step" data-reveal style="--i:${i}">
-        ${levelGauge(i + 1)}
-        <span class="ladder__num">${i + 1}</span>
-        <div class="ladder__body">
+        (_, i) => `<li class="bento__card" data-reveal style="--i:${i}">
+        <div class="bento__art" aria-hidden="true">${METHOD_ART[i] ? METHOD_ART[i]() : ''}</div>
+        <div class="bento__body">
+          <span class="bento__num">${i + 1}</span>
           ${txt(state, `copy.method.steps.${i}.name`, 'h3')}
           ${txt(state, `copy.method.steps.${i}.text`, 'p')}
         </div>
@@ -8233,8 +8422,10 @@ three/build/three.module.js:
       .join('');
     return `<section class="section section--contrast" id="metodo" aria-labelledby="metodo-title">
   <div class="container">
-    ${txt(state, 'copy.method.h2', 'h2', 'id="metodo-title" data-reveal')}
-    <ol class="ladder">${steps}</ol>
+    <div class="bento">
+      ${txt(state, 'copy.method.h2', 'h2', 'id="metodo-title" data-reveal')}
+      <ol class="bento__grid">${steps}</ol>
+    </div>
     <p class="method__cta">${waButton(state, opts || {})}</p>
   </div>
 </section>`;
@@ -8657,10 +8848,12 @@ three/build/three.module.js:
   const CHIP_ARC = [[-70, 22, 0], [-50, 64, 1.6], [-30, 36, 3.2], [-10, 78, 0.8], [10, 28, 2.4], [30, 70, 4], [50, 44, 1.2], [70, 84, 2.8]];
   const chipBlur = (a) => (2.4 + (Math.abs(a) / 70) * 3.6).toFixed(1);
 
-  function renderScene(state) {
+  // max: chips per set. The profile pages show three on desktop and two below 1024px (owner decision 2026-12-22).
+  function renderScene(state, max) {
     const sets = Object.keys(SCENES)
       .map((k) => {
         const chips = SCENES[k]
+          .slice(0, max)
           .map(([ic, label], i) => {
             const [a, y, d] = CHIP_ARC[i];
             return `<span class="chip" style="--a:${a}deg;--y:${y}%;--b:${chipBlur(a)}px;--d:${d}s">${icon(ic, 'chip__icon')}${esc(label)}</span>`;
@@ -8823,8 +9016,8 @@ three/build/three.module.js:
     </article>`;
   }
 
-  // v4.2: "Así trabajamos contigo": the Signal Ladder as a top-down concept map (zigzag nodes joined by arrows),
-  // with one meeting button. It opens WhatsApp with contact.meetingMessage and the visitor's answers (setupJourneys).
+  // v5: "Así trabajamos contigo" is a hub map (.hub) with one meeting button. It opens WhatsApp with
+  // contact.meetingMessage and the visitor's answers (setupJourneys).
   // v4.5: closing card under the concept map (owner reference 2026-12-21). Its button keeps data-compose="meeting",
   // so WhatsApp still receives the visitor's answers.
   function renderCompat(state, key, msg, opts) {
@@ -8850,23 +9043,38 @@ three/build/three.module.js:
 
   function renderMeeting(state, key, id, opts) {
     const msg = composeMessage(state, journeyParts(state, key, id, [], ''), state.contact.meetingMessage);
-    const link = '<svg class="meet__link" viewBox="0 0 120 56" aria-hidden="true" focusable="false"><path class="meet__line" d="M14 3C12 22 34 32 56 29C76 26 80 9 69 9C58 9 56 29 69 39C78 46 90 48 101 49M92 42L103 49L92 54"/></svg>';
     // Creators and artists get their own steps: no pixel, CRM or sales wording.
     const creator = (key === 'influencer' || key === 'artista') && state.copy.meeting.creatorSteps;
     const path = creator ? 'copy.meeting.creatorSteps' : 'copy.method.steps';
-    const nodes = (creator || state.copy.method.steps)
-      .map(
-        (_, i) => `<li class="meet__step" style="--i:${i}">${i ? link : ''}
-          <div class="meet__node">
-            <span class="meet__num">${i + 1}</span>
-            <p><strong>${txt(state, `${path}.${i}.name`, 'span')}</strong> ${txt(state, `${path}.${i}.text`, 'span')}</p>
-          </div>
-        </li>`
-      )
+    const line = (name) => `<span class="hub__line hub__${name}" aria-hidden="true"></span>`;
+    const head = (i) => `<span class="bento__num">${i + 1}</span>${txt(state, `${path}.${i}.name`, 'h4')}`;
+    const text = (i) => txt(state, `${path}.${i}.text`, 'p');
+    // One wire from the core to each side step; the right one is mirrored in CSS.
+    const wire = (side, a, b) => {
+      const paths = [[a, 'M64 164H32V90Q32 76 18 76H0'], [b, 'M64 164H32V238Q32 252 18 252H0']];
+      return `<svg class="hub__wire hub__wire--${side}" viewBox="0 0 64 328" aria-hidden="true" focusable="false">${paths.map(([i, d]) => `<path class="hub__path--${i}" d="${d}"/>`).join('')}${paths.map(([i, d]) => `<path class="hub__beam" pathLength="100" style="--l:${((i - 1) * 0.6).toFixed(1)}s" d="${d}"/>`).join('')}</svg>`;
+    };
+    const cells = (creator || state.copy.method.steps)
+      .slice(1)
+      .map((_, k) => `<li class="hub__step" style="--i:${k}">${line('spine')}${line('stub')}<div class="hub__box" data-reveal>${head(k + 1)}${text(k + 1)}</div></li>`)
+      .join('');
+    // Animated cards: [step index, art]. Same on every profile page; add a row here to show one more.
+    const demos = [[0, artGauge], [1, artBox]];
+    const cards = demos
+      .map(([i, art]) => `<div class="hub__demo">${line('bus')}${line('drop')}<div class="bento__card" data-reveal><div class="bento__art" aria-hidden="true">${art()}</div>${txt(state, `${path}.${i}.name`, 'p', 'class="hub__demo-name"')}</div></div>`)
       .join('');
     return `<div class="meet">
-      ${txt(state, 'copy.meeting.h2', 'h3', 'class="meet__title"')}
-      <ol class="meet__map" data-reveal>${nodes}</ol>
+      <div class="hub">
+        ${txt(state, 'copy.meeting.h2', 'h3', 'class="meet__title"')}
+        <ol class="hub__map">
+          <li class="hub__core">
+            <div class="hub__pill" data-reveal>${head(0)}</div>
+            <div class="hub__note">${text(0)}${line('trunk')}</div>
+            ${wire('left', 1, 2)}${wire('right', 3, 4)}
+          </li>${cells}
+        </ol>
+        <div class="hub__demos" style="--n:${demos.length}">${line('lead')}${cards}</div>
+      </div>
       ${renderCompat(state, key, msg, opts)}
     </div>`;
   }
@@ -8908,7 +9116,7 @@ three/build/three.module.js:
     const results = Object.keys(j.results).map((id) => renderResult(state, key, id, opts)).join('');
     return `<div class="journey" data-journey="${esc(key)}" data-scene="${esc(j.scene)}">
 <section class="journey-hero" aria-labelledby="page-title">
-  ${renderScene(state)}
+  ${renderScene(state, 3)}
   <div class="container journey-hero__inner">
     ${backLink(state, opts)}
     ${txt(state, `${base}.h1`, 'h1', 'id="page-title" tabindex="-1"')}
@@ -9639,7 +9847,7 @@ ${download}`;
     '.addons__list > li',
     '.split__lead',
     '.compare__col',
-    '.ladder__step',
+    '.bento__card',
     '.principles > li',
     '.fit__col',
     '.markets > li',
